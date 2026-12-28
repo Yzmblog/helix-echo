@@ -129,3 +129,12 @@ for(const a of species)for(const b of species)for(let i=0;i<12;i++){
  }
 }
 console.log('All 64 triplet scores are distinct. Isolated A/B notes have equal gain.');
+
+// Check both tables in order. Several accessions occur twice at different coordinates.
+const readme = fs.readFileSync('README.md', 'utf8');
+const sourceLinks = [...readme.matchAll(/\]\(https:\/\/www\.ncbi\.nlm\.nih\.gov\/nuccore\/(NC_\d+\.\d+)\?from=(\d+)&to=(\d+)&report=fasta\)/g)];
+assert.deepEqual(
+  sourceLinks.map(([, id, start, end]) => [id, Number(start), Number(end)]),
+  [...samples.map(s => [s.id, 1, s.dna.length]), ...species.map(s => [s.id, s.from, s.to])]
+);
+console.log('All 32 README source links match the embedded accessions and intervals.');
