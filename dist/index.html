@@ -127,6 +127,72 @@ html[lang=en] .card small{font-size:12px}
  html[lang=en] .lib h2{font-size:14px}
  html[lang=en] .lib button{font-size:12px}
 }
+.solo .compareOnly,.comparing .soloOnly,.comparing .legend,.comparing .toggle{display:none}
+.modes,.listenModes{display:flex;align-items:center;gap:4px}
+.modes{border-bottom:1px solid var(--line);gap:28px;margin:0 0 19px}
+.modes button{border-radius:0;padding:0 0 13px;font-weight:570;color:var(--dim);border-bottom:2px solid transparent}
+.modes button:hover{background:none;color:white}
+.modes button[aria-pressed=true]{color:var(--mint);border-color:currentColor}
+.pair{display:grid;grid-template-columns:1fr 1fr auto;gap:15px;align-items:center;margin-bottom:18px}
+.choose,.compareBar,.match,.speciesList button,.sourceItem{display:flex;align-items:center}
+.choose{padding:5px 13px;border-radius:12px;background:#141b29;border:1px solid var(--line);gap:6px;min-width:0}
+.choose label{font:600 14px var(--mono);color:var(--mint)}
+.choose:nth-child(2) label{color:#d1a1ff}
+.choose .picker{flex:1;min-width:0}
+.choose select{width:100%;text-overflow:ellipsis;padding:9px 24px 9px 6px}
+.match{gap:12px;padding:0 5px}
+.match strong{font:600 24px var(--mono);color:var(--mint)}
+.match span,#hint,.explanation{font-size:14px;color:#bbc5d7;line-height:1.55}
+.comparing .art{height:236px}
+.comparing .title{top:20px}.comparing h1{font-size:29px}.comparing .kicker{margin-bottom:3px}
+.comparing #source{margin-top:5px}
+.compareBar{justify-content:space-between;gap:16px;padding-top:16px}
+.listenModes{flex:none;border:1px solid var(--line);padding:3px;border-radius:10px;background:#080e19}
+.listenModes button{white-space:nowrap;color:var(--dim);font-size:14px;padding:7px 14px;border-radius:7px}
+.listenModes button[aria-pressed=true]{background:#2d3f53;color:white}
+.comparing .settings{justify-content:flex-start;gap:42px;min-height:58px}
+.comparing .controls{height:78px}
+.comparing .readout{height:47px}
+.comparing #triplet{font-size:15px}
+#now{font-size:14px}
+#difference{color:#ffc38e;font-size:13px}
+.speciesList{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.speciesList button{gap:12px;padding:14px 16px;background:#121925;border:1px solid var(--line);justify-content:space-between;text-align:left}
+.speciesList button:hover,.speciesList button[aria-pressed=true]{border-color:#b998f5;background:#201e34}
+.speciesList button span{font-size:15px}
+.speciesList button b{font:14px var(--mono);color:#d3c5f3}
+.explanation{margin-bottom:0}
+#sources{width:min(630px,94vw)}
+.sourceItem{margin:22px 0 10px;gap:6px 12px;justify-content:space-between;flex-wrap:wrap}
+.sourceItem a{color:var(--mint);font:13px var(--mono)}
+.sequence{font:14px/1.85 var(--mono);word-break:break-all;letter-spacing:1px;color:#c0cad9;margin:0;padding:11px;background:#0b1019;border-radius:9px}
+.sequence mark{background:#62432d;color:#ffdbab}
+@media(max-width:840px){
+ .speciesList{grid-template-columns:1fr 1fr}
+ .match{flex-direction:column;gap:0}.match strong{font-size:20px}.match span{font-size:12px}
+ .comparing h1{font-size:25px}
+}
+@media(max-width:650px){
+ .modes{margin:3px 0 13px;gap:22px}.modes button{font-size:14px;padding-bottom:10px}
+ .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:11px}
+ .choose{padding:3px 8px;gap:2px}.choose select{padding:8px 15px 8px 4px;font-size:14px}
+ .choose .picker svg{right:0;width:13px}
+ .match{grid-column:1/-1;flex-direction:row;justify-content:space-between}
+ .match strong{font-size:19px}.match span{font-size:13px}
+ .comparing .art{height:209px}.comparing .title{top:16px}.comparing h1{font-size:21px}.comparing #latin{font-size:10px;letter-spacing:1.2px}
+ .comparing .settings{gap:3px;padding:6px 0 12px}
+ .comparing .controls{height:68px}.comparing .readout{height:40px}
+ .compareBar{flex-direction:column;align-items:stretch;gap:7px;padding-top:9px}
+ .listenModes button{flex:1;padding:6px 4px}.listenModes{justify-content:center}#hint{font-size:12px}
+ .speciesList button{padding:10px;gap:5px;flex-wrap:wrap}.speciesList button span,.speciesList button b{font-size:13px}
+ .comparing .lib{flex-wrap:wrap;gap:4px;margin:16px 0 11px}.comparing .lib h2{font-size:16px}
+ #difference{font-size:11px}#now{font-size:12px}.comparing #position{font-size:11px}
+}
+#blind{margin-left:auto;font-size:14px;color:var(--mint);height:34px}
+.blind #rankings,.blind .match strong,.blind #save{display:none}
+.blind #species1:disabled{opacity:1;color:#d1a1ff}
+.blind #blind{border-color:var(--mint)}
+@media(max-width:650px){#blind{padding:0 10px;font-size:13px}.blind .match{justify-content:center}}
 </style></head><body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="start" viewBox="0 0 24 24"><path d="M6 4.6Q6 3 7.5 3.8L20 11.1Q21.5 12 20 12.9L7.5 20.2Q6 21 6 19.4Z"/></symbol>
@@ -136,12 +202,24 @@ html[lang=en] .card small{font-size:12px}
 <div class="actions"><div class="languages" role="group" data-label="language" aria-label="Language"><button lang="en" id="en" aria-pressed="true">EN</button><button lang="zh-CN" id="zh" aria-pressed="false">中文</button></div><button class="btn plain" id="help" data-label="help" aria-label="How it works"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><span data-text="help">How it works</span></button>
 <button class="btn primary" id="input"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-text="input">Enter DNA</span></button></div></header>
 <main>
+<nav class="modes" aria-label="Mode">
+<button id="compareMode" data-text="compareMode" aria-pressed="true">Compare species</button>
+<button id="soloMode" data-text="soloMode" aria-pressed="false">Sequence player</button>
+</nav>
+<section class="compareOnly pair" id="pair">
+<div class="choose"><label for="species0">A</label><span class="picker"><select id="species0" data-label="pickA"></select><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span></div>
+<div class="choose"><label for="species1">B</label><span class="picker"><select id="species1" data-label="pickB"></select><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span></div>
+<div class="match" aria-live="polite"><strong id="identity"></strong><span id="matchCount"></span></div>
+</section>
 <section class="stage" data-label="stage" aria-label="DNA music player">
 <div class="art"><canvas id="helix" aria-hidden="true"></canvas>
 <div class="title"><div class="kicker" id="latin"></div><h1 id="title"></h1><a id="source" rel="noopener noreferrer" target="_blank"></a></div>
 <div class="legend"><span style="--dot:#75f4d9">A</span><span style="--dot:#88bbff">C</span><span style="--dot:#ffbb7a">G</span><span style="--dot:#d1a1ff">T</span></div>
 </div>
 <div class="player">
+<div class="compareOnly compareBar">
+<div class="listenModes"><button id="aOnly" data-text="onlyA">A only</button><button id="alternate" data-text="alternate">A then B</button><button id="bOnly" data-text="onlyB">B only</button></div>
+<span id="hint"></span></div>
 <div class="row readout"><div id="triplet"></div><span id="position"></span></div>
 <div class="timeline"><canvas id="roll"></canvas><input id="seek" type="range" min="0" max="1000" value="0" data-label="seek" aria-label="Playback position"></div>
 <div class="controls"><div class="time"><span id="elapsed">0:00</span><i>/</i><span style="color:inherit" id="total"></span></div>
@@ -150,11 +228,18 @@ html[lang=en] .card small{font-size:12px}
 <div class="settings">
 <label><span data-text="tone">Sound</span><span class="picker"><select id="instrument"><option value="bell" data-text="bell">Crystal bells</option><option value="felt" data-text="felt">Felt piano</option><option value="harp" data-text="harp">Plucked strings</option></select><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span></label>
 <label class="speed"><span data-text="tempo">Tempo</span><input type="range" min="60" max="150" value="94" id="speed"><output id="bpm">94 BPM</output></label>
+<button class="btn compareOnly" id="blind">Blind listen</button>
 <label class="toggle"><span data-text="backing">Backing</span><input type="checkbox" role="switch" id="backing" checked></label>
 </div><div id="notice" role="alert"></div>
 </div></section>
-<div class="row lib"><h2><span data-text="examples">Reference samples</span></h2><button class="btn plain" id="edit"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z"/></svg><span data-text="edit">View & edit DNA</span></button></div>
-<div class="library" id="cards"></div>
+<div class="compareOnly" id="rankings">
+<div class="row lib"><h2 id="versus"></h2><button class="btn plain" id="inspect" data-text="viewPair">View both sequences</button></div>
+<div class="speciesList" id="speciesList"></div>
+<p class="explanation" data-text="disclaimer"></p>
+</div>
+<dialog id="sources" aria-labelledby="bothTitle"><div class="row"><h2 id="bothTitle" data-text="viewPair"></h2><button class="close" data-label="close">×</button></div><div id="references"></div><p class="small" data-text="provenance"></p></dialog>
+<div class="row lib soloOnly"><h2><span data-text="examples">Reference samples</span></h2><button class="btn plain" id="edit"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z"/></svg><span data-text="edit">View & edit DNA</span></button></div>
+<div class="library soloOnly" id="cards"></div>
 <footer><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span data-text="privacy">Audio is generated on this device. Your DNA stays here.</span></footer>
 </main>
 <dialog id="editor" aria-labelledby="dialogtitle"><div class="row"><h2 id="dialogtitle"><span data-text="entry">Enter a DNA sequence</span></h2><button class="close" data-label="close" aria-label="Close">×</button></div>
@@ -162,14 +247,37 @@ html[lang=en] .card small{font-size:12px}
 <textarea id="raw" translate="no" data-label="dna" aria-label="DNA sequence" placeholder="GATCACAGGTCTATCACC…" spellcheck="false" autocorrect="off" autocomplete="off"></textarea>
 <div id="error" role="alert"></div><div class="row"><button id="clear" class="btn plain"><span data-text="clear">Clear</span></button><button id="compose" class="btn primary"><span data-text="compose">Generate & play</span></button></div></dialog>
 <dialog id="rules" aria-labelledby="ruletitle"><div class="row"><h2 id="ruletitle"><span data-text="rules">How does DNA become music?</span></h2><button class="close" data-label="close" aria-label="Close">×</button></div>
-<p data-copy="groups">Starting at the first base, each group of three makes one note. This grouping is a musical choice and does not imply a biological reading frame.</p>
+<p data-copy="compareHelp"></p><p data-copy="soloHelp"></p><p data-copy="groups">Starting at the first base, each group of three makes one note. This grouping is a musical choice and does not imply a biological reading frame.</p>
 <p data-copy="pitch"><b>Pitch</b>　Assign A, C, T and G the values 0, 1, 2 and 3. Double the first value and add the second to pick a note from the D major pentatonic scale below, counting from zero.</p>
 <p style="font:14px/1.8 var(--mono)">D3　E3　F♯3　A3　B3<br>D4　E4　F♯4　A4　B4</p>
 <p data-copy="rhythm"><b>Rhythm</b>　The third base sets the duration and emphasis. T is a sixteenth note. C and A are eighth notes, with A louder. G is an accented dotted eighth note.</p>
 <p data-copy="chords"><b>Backing</b>　The first base of each eight-group phrase selects the bass and chord. Turn backing off to hear just the melody.</p>
-<p class="small" data-copy="sourceInfo">All four samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.</p></dialog>
+<p class="small" data-copy="sourceInfo">The four Sequence player samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.</p></dialog>
 <script>
 const copy={
+  blind:['Blind listen','随机盲听'],reveal:['Reveal species B','揭晓物种 B'],
+  mystery:['Mystery species','未知物种'],concealed:['Species B is hidden','已隐藏物种 B 和分数'],
+  listenBlind:['Listen for changes, then reveal B to check the result.','先听两段旋律，再揭晓 B 的物种和相同音符比例。'],
+  compareMode:["Compare species","物种对听"],
+  soloMode:["Sequence player","序列播放器"],
+  pickA:["Species A","物种 A"],
+  pickB:["Species B","物种 B"],
+  onlyA:["A only","单听 A"],
+  onlyB:["B only","单听 B"],
+  alternate:["A then B","交替对听"],
+  same:["{n} / 192 notes match","192 个音中有 {n} 个相同"],
+  hintAB:["Each 16-note phrase plays first for A, then for B. Amber marks differences.","每 16 个音先播 A，再播 B。橙色标记不同的音。"],
+  hintSolo:["One note per base. Amber marks differences from the other species.","每个碱基对应一个音，橙色标记与另一物种不同的音。"],
+  versus:["Compare with {n}","与{n}对听"],
+  viewPair:["View both sequences","查看两段序列"],
+  disclaimer:["Select a species to set B. Percentages count identical pitches at the same positions in these 192 bases of COX1. They do not measure whole-genome similarity or perceived musical similarity.","点选物种即可更换 B。百分比只统计这段 COX1 中 192 个位置上音高相同的比例，不能代表全基因组相似度或主观听感。"],
+  provenance:["Each clip uses the first 192 bases of the annotated mitochondrial COX1 coding sequence. Highlighted bases differ. Open an accession to check the exact interval on NCBI.","每段都取自线粒体 COX1 编码序列开头的 192 个碱基。高亮处是不同的碱基，点击编号可在 NCBI 核对原始区间。"],
+  compareHelp:["<b>Compare species</b>　Each COX1 base gets one equal-length note. A, C, T and G play D4, E4, A4 and B4. Both species use the same tempo, sound and accents, without backing. In A then B, each 16-note phrase plays twice, once per species. Skip buttons move by phrase.","<b>物种对听</b>　COX1 中的 A、C、T、G 分别奏出 D4、E4、A4、B4，时值相同。两种动物使用相同的速度、音色和重音，不加伴奏。交替对听时，每 16 个音先播 A，再播 B。上一段和下一段按钮按乐句跳转。"],
+  prevPhrase:["Previous phrase","上一乐句"],
+  nextPhrase:["Next phrase","下一乐句"],
+  different:["Different","不同"],
+  base:["Base","碱基"],
+  soloHelp:["<b>Sequence player</b>　The four original samples and your own DNA use the three-base mapping below.","<b>序列播放器</b>　原来的四个示例和自定义 DNA 使用下方的三碱基映射规则。"],
   brand:["Helix Echo","碱基回响"],
   language:["Language","语言"],
   help:["How it works","映射规则"],
@@ -202,7 +310,7 @@ const copy={
   pitch:["<b>Pitch</b>　Assign A, C, T and G the values 0, 1, 2 and 3. Double the first value and add the second to pick a note from the D major pentatonic scale below, counting from zero.","<b>音高</b>　把 A、C、T、G 依次记作 0、1、2、3。用前两位算出序号（第一位 × 2 ＋ 第二位），从 0 开始在 D 大调五声音阶里取音。"],
   rhythm:["<b>Rhythm</b>　The third base sets the duration and emphasis. T is a sixteenth note. C and A are eighth notes, with A louder. G is an accented dotted eighth note.","<b>节奏</b>　第三位决定时值和力度。T 是十六分音符，C 和 A 是八分音符，A 更响，G 是重读的附点八分音符。"],
   chords:["<b>Backing</b>　The first base of each eight-group phrase selects the bass and chord. Turn backing off to hear just the melody.","<b>伴奏</b>　每八组为一句，由句首碱基选择低音和和弦。试试关闭伴奏，单听序列本身的起伏。"],
-  sourceInfo:["All four samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.","四段示例均取自 NCBI 参考序列的第 1–192 位，包括人类 1 号染色体末端（T2T-CHM13v2.0）。点击曲名下的编号可查看原始片段。含 N 的组让主旋律休止，最后一组缺位仅在作曲时按 A 计算。"],
+  sourceInfo:["The four Sequence player samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.","序列播放器的四段示例均取自 NCBI 参考序列的第 1–192 位，包括人类 1 号染色体末端（T2T-CHM13v2.0）。点击曲名下的编号可查看原始片段。含 N 的组让主旋律休止，最后一组缺位仅在作曲时按 A 计算。"],
   multi:["Enter one FASTA record at a time.","一次只能播放一条 FASTA 记录。"],
   empty:["Enter a DNA sequence first.","请先输入一段 DNA。"],
   invalid:["Unrecognized character at position {n}. Use A, C, G, T or N.","第 {n} 位无法识别，请使用 A、C、G、T 或 N。"],
@@ -225,6 +333,38 @@ const copy={
 };
 let language='en';
 function translate(key,n){return copy[key][language==='zh'?1:0].replace('{n}',String(n))}
+// Frozen NCBI RefSeq intervals. Both ends are one-based and inclusive.
+const species=[
+ {"id":"NC_012920.1","latin":"Homo sapiens","from":5904,"to":6095,"name":["Human","人类"],"dna":"ATGTTCGCCGACCGTTGACTATTCTCTACAAACCACAAAGACATTGGAACACTATACCTATTATTCGGCGCATGAGCTGGAGTCCTAGGCACAGCTCTAAGCCTCCTTATTCGAGCCGAGCTGGGCCAGCCAGGCAACCTTCTAGGTAACGACCACATCTACAACGTTATCGTCACAGCCCATGCATTTGTA"},
+ {"id":"NC_001643.1","latin":"Pan troglodytes","from":5321,"to":5512,"name":["Chimpanzee","黑猩猩"],"dna":"ATGTTCACCGACCGCTGACTATTCTCTACAAACCACAAAGATATTGGAACACTATACCTACTATTCGGTGCATGAGCTGGAGTCCTGGGCACAGCCCTAAGTCTCCTTATTCGGGCTGAACTAGGCCAACCAGGCAACCTCCTAGGTAATGACCACATCTACAATGTCATCGTCACAGCCCATGCATTCGTA"},
+ {"id":"NC_011120.1","latin":"Gorilla gorilla gorilla","from":5326,"to":5517,"name":["Western gorilla","西部大猩猩"],"dna":"ATGTTCACCGACCGCTGATTATTCTCTACAAACCATAAAGATATTGGAACACTATATCTACTATTCGGCGCATGAGCTGGAGTCCTAGGCACAGCCCTAAGTCTCCTTATTCGAGCAGAACTTGGTCAACCAGGCAACCTTCTAGGTAACGATCACATCTATAATGTTATCGTCACAGCCCATGCGTTCGTA"},
+ {"id":"NC_001644.1","latin":"Pan paniscus","from":5322,"to":5513,"name":["Bonobo","倭黑猩猩"],"dna":"ATGTTCACCGACCGCTGACTATTCTCTACAAACCACAAAGATATTGGAACACTATACCTACTATTCGGCACATGAGCTGGAGTTCTGGGCACAGCCCTAAGTCTCCTTATTCGAGCTGAATTAGGCCAACCAGGCAACCTTCTAGGTAACGACCACATCTATAATGTCATTGTCACAGCCCATGCGTTCGTA"},
+ {"id":"NC_002083.1","latin":"Pongo abelii","from":5342,"to":5533,"name":["Sumatran orangutan","苏门答腊猩猩"],"dna":"ATGTTCGCCGACCGCTGGCTATTCTCCACGAACCACAAAGACATCGGGACACTATACCTGTTATTCGGCGCATGGGCTGGAGTCCTAGGCACTGCCCTAAGCCTCCTCATTCGAGCTGAACTGGGCCAACCCGGCAACCTTCTAGGCAATGACCATATCTACAATGTCATCGTCACAGCTCATGCATTCGTA"},
+ {"id":"NC_005089.1","latin":"Mus musculus","from":5328,"to":5519,"name":["House mouse","小鼠"],"dna":"ATGTTCATTAATCGTTGATTATTCTCAACCAATCACAAAGATATCGGAACCCTCTATCTACTATTCGGAGCCTGAGCGGGAATAGTGGGTACTGCACTAAGTATTTTAATTCGAGCAGAATTAGGTCAACCAGGTGCACTTTTAGGAGATGACCAAATTTACAATGTTATCGTAACTGCCCATGCTTTTGTT"},
+ {"id":"NC_001665.2","latin":"Rattus norvegicus","from":5323,"to":5514,"name":["Brown rat","褐家鼠"],"dna":"ATGCTCGTAAACCGTTGACTCTTTTCAACTAACCACAAAGATATCGGAACCCTCTACCTATTATTTGGAGCCTGAGCAGGAATAGTAGGGACAGCTTTAAGTATTCTAATTCGAGCTGAACTAGGACAGCCAGGCGCACTCCTAGGAGATGACCAAATCTATAATGTCATCGTCACAGCCCATGCATTCGTA"},
+ {"id":"NC_001601.1","latin":"Balaenoptera musculus","from":5779,"to":5970,"name":["Blue whale","蓝鲸"],"dna":"ATGTTCATAAACCGCTGACTATTCTCAACCAACCACAAAGACATCGGCACCCTATATTTACTATTTGGTGCCTGAGCAGGAATAGTAGGCACTGGCCTAAGCTTATTAATCCGCGCTGAACTAGGTCAGCCTGGCACACTAATCGGAGATGACCAAGTCTACAACGTATTAGTAACAGCCCACGCCTTCGTG"},
+ {"id":"NC_001321.1","latin":"Balaenoptera physalus","from":5782,"to":5973,"name":["Fin whale","长须鲸"],"dna":"ATGTTCATAAACCGCTGACTATTCTCAACCAACCACAAAGACATCGGCACCCTATACTTATTATTCGGTGCTTGAGCAGGAATAGTAGGCACTGGCCTAAGCTTATTAATCCGCGCTGAGCTAGGTCAACCTGGCACACTAATCGGAGATGACCAAGTCTACAACGTATTAGTAACAGCCCATGCCTTCGTG"},
+ {"id":"NC_002008.4","latin":"Canis lupus familiaris","from":5349,"to":5540,"name":["Dog","家犬"],"dna":"ATGTTCATTAACCGATGACTGTTCTCCACTAATCACAAGGATATTGGTACTTTATACTTACTATTTGGAGCATGAGCCGGTATAGTAGGCACTGCTTTGAGCCTCCTCATCCGAGCCGAACTAGGTCAGCCCGGTACTTTACTAGGTGACGATCAAATTTATAATGTCATCGTAACCGCCCATGCTTTCGTA"},
+ {"id":"NC_001700.1","latin":"Felis catus","from":6216,"to":6407,"name":["Cat","家猫"],"dna":"ATGTTCATAAACCGGTGACTATTTTCAACTAATCACAAAGATATTGGTACTCTTTACCTTTTATTCGGTGCCTGAGCTGGCATGGTGGGGACTGCTCTTAGTCTTCTAATCCGGGCCGAACTGGGCCAACCTGGTACACTACTAGGAGATGATCAGATTTACAATGTAATCGTCACTGCCCATGCTTTTGTA"},
+ {"id":"NC_006853.1","latin":"Bos taurus","from":5687,"to":5878,"name":["Cattle","牛"],"dna":"ATGTTCATTAACCGCTGACTATTCTCAACCAGCCATAAAGATATTGGTACCCTTTATCTACTATTTGATGCTTGGGCCGGTATAGTAGGAACAGCTCTAAGCCTTCTAATTCGCGCTGAATTAGGCCAACCCGGAACTCTGCTCGGAGACGACCAAATCTACAACGCAGTTGTAACCGCACACGCATTTGTA"}
+];
+function matches(a,b){
+ return Array.from(a.dna).reduce((count,base,i)=>count+Number(base===b.dna[i]),0);
+}
+function compareScore(pair,mode='alternate',bpm=94){
+ const unit=15/bpm,notes=[];
+ const sides=mode==='alternate'?[0,1]:[mode==='aOnly'?0:1];
+ for(let start=0;start<192;start+=16){
+   for(const side of sides){
+     for(let pos=start;pos<start+16;pos++){
+       const group=pair[side].dna[pos],pitch={A:5,C:6,T:8,G:9}[group];
+       notes.push({side,pos,group,pitch,at:notes.length*unit,len:unit,
+         vel:pos%4===0?.94:.76,differs:group!==pair[1-side].dna[pos]});
+     }
+   }
+ }
+ return {notes,unit,duration:notes.length*unit+2.4,phrase:16*sides.length*unit,comparison:true};
+}
 const samples=[
  {type:'mito',id:'NC_012920.1',key:'human',dna:'GATCACAGGTCTATCACCCTATTAACCACTCACGGGAGCTCTCCATGCATTTGGTATTTTCGTCTGGGGGGTATGCACGCGATAGCATTGCGAGACGCTGGAGCCGGAGCACCCTATGTCGCAGTATCTGTCTTTGATTCCTGCCTCATCCTATTATTTATCGCACCTACGTTCAATATTACAGGCGAACAT'},
  {type:'mito',id:'NC_001601.1',key:'whale',dna:'GTTAATTACTAATCAGCCCATGATCATAACATAACTGAGGTTTCATACATTTGGTATTTTTTTATTTTTTTTGGGGGGCTTGCACGGACTCCCCTATGACCCTAAAGGGTCTCGTCGCAGTCAGATAAATTGTAGCTGGGCCTGGATGTATTTGTTATTTGACTAGCACAACCAACATGTGCAATTAAATTA'},
@@ -314,7 +454,7 @@ function render(song,mode='bell',backing=true,rate=24000){
    if(i>d2){R[i]+=.11*L[i-d2];L[i]+=.065*R[i-d2]}
    peak=Math.max(peak,Math.abs(L[i]),Math.abs(R[i]));
  }
- const gain=1.26/(peak||1);
+ const gain=song.comparison ? .88 : 1.26/(peak||1);
  for(let i=0;i<size;i++){
    const fade=Math.min(1,(size-i)/(.52*rate));
    L[i]=Math.tanh(L[i]*gain)*fade;R[i]=Math.tanh(R[i]*gain)*fade;
@@ -348,19 +488,126 @@ const cards=samples.map((s,i)=>{
  b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="'+icons[i]+'"/></svg><div><strong></strong><small></small></div>';
  b.onclick=()=>selectTrack(i,true);$('cards').append(b);return b;
 });
+let blind=false,comparing=true, pair=[species[0],species[1]],listenMode='alternate',shownSide=-1;
+function commonName(s){return s.name[language==='zh'?1:0]}
+function ncbiLink(s){
+ return 'https://www.ncbi.nlm.nih.gov/nuccore/'+s.id+'?from='+s.from+'&to='+s.to+'&report=fasta';
+}
+function accession(s){return s.id+'  /  '+s.from+'–'+s.to+' bp'}
+function updateSpecies(side){
+ shownSide=side;
+ const s=pair[side];
+ if(blind&&side===1){
+   $('title').textContent='B · '+translate('mystery');
+   $('latin').textContent='COX1';
+   $('source').removeAttribute('href');$('source').textContent='192 bp';
+   paintHelix();return;
+ }
+ $('title').textContent='AB'[side]+' · '+commonName(s);
+ $('latin').textContent='COX1  /  '+s.latin.toUpperCase();
+ $('source').textContent=accession(s);$('source').href=ncbiLink(s);
+ paintHelix();
+}
+function describePair(){
+ document.body.classList.toggle('blind',blind);
+ $('blind').textContent=translate(blind?'reveal':'blind');
+ for(const side of [0,1]){
+   const select=$('species'+side);
+   select.disabled=blind;
+   if(blind&&side===1){select.replaceChildren(new Option(translate('mystery')));continue}
+   select.replaceChildren(...species.map((s,i)=>{
+     const option=new Option(commonName(s),String(i));
+     option.disabled=s===pair[1-side];return option;
+   }));
+   select.value=String(species.indexOf(pair[side]));
+ }
+ const count=matches(...pair);
+ $('identity').textContent=(100*count/192).toFixed(1)+'%';
+ $('matchCount').textContent=blind?translate('concealed'):translate('same',count);
+ $('versus').textContent=translate('versus',commonName(pair[0]));
+ $('hint').textContent=blind?translate('listenBlind'):translate(listenMode==='alternate'?'hintAB':'hintSolo');
+ for(const id of ['aOnly','alternate','bOnly'])$(id).setAttribute('aria-pressed',String(listenMode===id));
+ const list=species.filter(s=>s!==pair[0]).map(s=>({s,count:matches(pair[0],s)})).sort((a,b)=>b.count-a.count);
+ $('speciesList').replaceChildren(...list.map(({s,count})=>{
+   const btn=document.createElement('button');
+   btn.setAttribute('aria-pressed',String(s===pair[1]));
+   btn.innerHTML='<span>'+commonName(s)+'</span><b>'+(count*100/192).toFixed(1)+'%</b>';
+   btn.onclick=()=>{pair[1]=s;listenMode='alternate';loadPair(true)};
+   return btn;
+ }));
+}
+function setMode(isCompare){
+ if(!isCompare){blind=false;document.body.classList.remove('blind')}
+ comparing=isCompare;document.body.classList.toggle('comparing',isCompare);
+ document.body.classList.toggle('solo',!isCompare);
+ $('compareMode').setAttribute('aria-pressed',String(isCompare));
+ $('soloMode').setAttribute('aria-pressed',String(!isCompare));
+ $('prev').setAttribute('aria-label',translate(isCompare?'prevPhrase':'prev'));
+ $('next').setAttribute('aria-label',translate(isCompare?'nextPhrase':'next'));
+}
+function clearPlayer(){
+ version++;player.pause();state(false);
+ if(url){player.removeAttribute('src');player.load();URL.revokeObjectURL(url);url=''}
+ $('notice').textContent='';current=-1;shownSide=-1;
+}
+function loadPair(auto,at=0){
+ clearPlayer();setMode(true);
+ song=compareScore(pair,listenMode,Number($('speed').value));
+ $('total').textContent=fmt(song.duration);
+ describePair();display(at);if(auto)start();
+}
+$('blind').onclick=()=>{
+ blind=!blind;
+ if(blind){
+   const choices=species.filter(s=>s!==pair[0]&&s!==pair[1]);
+   pair[1]=choices[Math.floor(Math.random()*choices.length)];
+   listenMode='alternate';loadPair(true);
+ }else{
+   describePair();shownSide=-1;current=-1;display(time);
+ }
+};
+function skip(direction){
+ if(!comparing){selectTrack((active+direction+samples.length)%samples.length,true);return}
+ const phrase=Math.min(11,Math.floor(time/song.phrase));
+ const target=(phrase+direction+12)%12*song.phrase;
+ display(target);start();
+}
+for(const side of [0,1])$('species'+side).onchange=e=>{
+ pair[side]=species[Number(e.target.value)];
+ if(listenMode!=='alternate')listenMode=side?'bOnly':'aOnly';
+ loadPair(!player.paused);
+};
+for(const mode of ['aOnly','alternate','bOnly'])$(mode).onclick=()=>{
+ const phrase=Math.min(11,Math.floor(time/song.phrase));
+ listenMode=mode;
+ loadPair(true,phrase*16*(mode==='alternate'?2:1)*15/Number($('speed').value));
+};
+$('compareMode').onclick=()=>{if(!comparing)loadPair(false)};
+$('soloMode').onclick=()=>{if(comparing)selectTrack(active,false)};
+$('inspect').onclick=()=>{
+ $('references').replaceChildren(...pair.map((s,side)=>{
+   const block=document.createElement('div');
+   const text=Array.from(s.dna,(x,i)=>x===pair[1-side].dna[i]?x:'<mark>'+x+'</mark>').join('');
+   block.innerHTML='<div class="sourceItem"><b>'+'AB'[side]+' · '+commonName(s)+'</b><a target="_blank" rel="noopener noreferrer" href="'+ncbiLink(s)+'">'+accession(s)+'</a></div><div class="sequence" translate="no">'+text+'</div>';
+   return block;
+ }));
+ $('sources').showModal();
+};
+
 function fit(canvas){
  const d=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
  const ctx=canvas.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);return {ctx,w,h};
 }
 function paintHelix(){
- const {ctx:c,w,h}=fit($('helix')),seq=samples[active].dna,mobile=w<640;
+ const {ctx:c,w,h}=fit($('helix')),seq=comparing?pair[Math.max(0,shownSide)].dna:samples[active].dna,mobile=w<640;
  if(w<10||!h)return;
- let seed=217+active;
+ const artIndex=comparing?0:active;
+ let seed=217+artIndex;
  function random(){seed=seed*16807%2147483647;return seed/2147483647}
  const period=mobile?315:Math.max(434,w*.52),amp=mobile?42:h*.245;
  function pt(x,side,th=0){
-   const a=(x-w*.52)/period*6.283+th+active*.21,z=side*Math.cos(a);
+   const a=(x-w*.52)/period*6.283+th+artIndex*.21,z=side*Math.cos(a);
    const y=h*(mobile?.69:.66)-(x/w-.42)*h*(mobile?.12:.24)+Math.sin(x/w*5.4)*8;
    return [x+z*(mobile?8:15),y+side*amp*Math.sin(a),z];
  }
@@ -403,7 +650,11 @@ function display(t){
  if(current!==idx){
    current=idx;
    $('triplet').innerHTML=n.group.split('').map(x=>'<b style="color:'+colors[x]+';background:'+colors[x]+'19">'+x+'</b>').join('')+'<span id="note">'+(names[n.pitch]||translate('rest'))+'</span>';
-   $('position').textContent=translate('bases')+' '+(idx*3+1)+'–'+(idx*3+n.group.length)+' / '+samples[active].dna.length;
+   if(comparing){
+     if(shownSide!==n.side)updateSpecies(n.side);
+     if(!blind&&n.differs)$('triplet').insertAdjacentHTML('beforeend','<span id="difference">'+translate('different')+'</span>');
+     $('position').textContent=translate('base')+' '+(n.pos+1)+' / 192';
+   }else $('position').textContent=translate('bases')+' '+(idx*3+1)+'–'+(idx*3+n.group.length)+' / '+samples[active].dna.length;
  }
  $('elapsed').textContent=fmt(time);$('seek').value=time/duration*1000;
  $('seek').setAttribute('aria-valuetext',fmt(time)+' / '+fmt(duration));
@@ -411,7 +662,8 @@ function display(t){
  c.fillStyle='#ffffff10';for(let i=0;i<5;i++)c.fillRect(0,i*(h-2)/4,w,1);
  for(let i=0;i<notes.length;i++){
    const v=notes[i];if(v.pitch<0)continue;
-   const left=v.at/duration*w,width=Math.max(1,v.len/duration*w-1.8),y=3+(9-v.pitch)*(h-7)/9;
+   const left=v.at/duration*w,width=Math.max(1,v.len/duration*w-1.8),y=3+(9-v.pitch)*(h-(comparing?12:7))/(comparing?4:9);
+   if(comparing&&!blind&&v.differs){c.globalAlpha=.95;c.fillStyle='#ffb56d';c.fillRect(left,h-4,Math.max(width,1.8),4)}
    c.fillStyle=colors[v.group[0]];c.globalAlpha=i===idx?1:i<idx?.36:.8;
    c.beginPath();c.roundRect(left,y-2,width,4,2);c.fill();
  }
@@ -425,7 +677,7 @@ function state(playing){
 }
 function ensureAudio(){
  if(url)return;
- const bytes=wavPCM(render(song,$('instrument').value,$('backing').checked));
+ const bytes=wavPCM(render(song,$('instrument').value,!comparing&&$('backing').checked));
  url=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));player.src=url;
 }
 async function start(){
@@ -463,11 +715,14 @@ function setLanguage(lang){
  });
  $('play').setAttribute('aria-label',translate(player.paused?'play':'pause'));
  if($('notice').textContent)$('notice').textContent=translate('failed');
- if(song){trackLabels();current=-1;display(time)}
+ if(song){
+   setMode(comparing);
+   if(comparing){describePair();shownSide=-1}else trackLabels();
+   current=-1;display(time)
+ }
 }
 function selectTrack(i,auto,ratio=0){
- version++;player.pause();state(false);
- if(url){player.removeAttribute('src');player.load();URL.revokeObjectURL(url);url=''}
+ clearPlayer();setMode(false);
  active=i;current=-1;const s=samples[i];
  song=scoreDNA(s.dna,Number($('speed').value));
  trackLabels();
@@ -477,12 +732,15 @@ function selectTrack(i,auto,ratio=0){
 }
 $('play').onclick=()=>{if(player.paused)start();else{player.pause();state(false);display(player.currentTime)}};
 player.onended=()=>{state(false);display(song.duration)};
-$('prev').onclick=()=>selectTrack((active+samples.length-1)%samples.length,true);
-$('next').onclick=()=>selectTrack((active+1)%samples.length,true);
+$('prev').onclick=()=>skip(-1);
+$('next').onclick=()=>skip(1);
 $('seek').oninput=()=>{const t=Number($('seek').value)*song.duration/1000;if(url)player.currentTime=t;display(t)};
 $('speed').oninput=()=>$('bpm').value=$('speed').value+' BPM';
-for(const opt of ['instrument','backing','speed'])$(opt).onchange=()=>selectTrack(active,!player.paused,time>=song.duration?0:time/song.duration);
-$('save').onclick=()=>{ensureAudio();const a=document.createElement('a');a.href=url;a.download='DNA-'+samples[active].key+'-'+$('instrument').value+'-'+$('speed').value+'.wav';document.body.append(a);a.click();a.remove()};
+for(const opt of ['instrument','backing','speed'])$(opt).onchange=()=>{
+ if(comparing)loadPair(!player.paused,time>=song.duration?0:time/song.unit*15/Number($('speed').value));
+ else selectTrack(active,!player.paused,time>=song.duration?0:time/song.duration)
+};
+$('save').onclick=()=>{ensureAudio();const a=document.createElement('a');a.href=url;a.download='DNA-'+(comparing?'COX1-'+(listenMode==='alternate'?pair.map(s=>s.id).join('-'):pair[listenMode==='aOnly'?0:1].id):samples[active].key)+'-'+$('instrument').value+'-'+$('speed').value+'.wav';document.body.append(a);a.click();a.remove()};
 $('help').onclick=()=>$('rules').showModal();
 function openEditor(edit){
  $('raw').value=edit?samples[active].dna:'';$('error').textContent='';
@@ -506,7 +764,7 @@ for(const code of ['en','zh'])$(code).onclick=()=>{
 let preferred='en';
 try{preferred=localStorage.getItem('helix.language')||'en'}catch{}
 setLanguage(preferred);
-selectTrack(0,false);
+loadPair(false);
 
 </script>
 </body></html>
