@@ -155,15 +155,6 @@ Each clip is the first 192 bases of the mitochondrial cytochrome c oxidase subun
 
 Run `node test.cjs` from the project root. The tests cover input validation, deterministic audio, all 20 player samples, the 12 COX1 tracks and all ordered comparison combinations. They also check the tree snapshot, all 1,320 ordered triples of distinct taxa and every possible 32-note listening window. The tests also check the 32 README source links against the app’s accessions and coordinates. These checks run offline and do not download FASTA records. No packages are required. The Git tag `before-homologs` preserves the previous bilingual player.
 
-## GitHub Pages
-
-The [Pages workflow](.github/workflows/pages.yml) publishes only `dist/` from a public repository's `main` branch. It runs the tests before uploading the site.
-
-1. Once the repository is public, open **Settings → Pages → Build and deployment** and select **GitHub Actions** as the source.
-2. Open the [deployment workflow](https://github.com/Yzmblog/helix-echo/actions/workflows/pages.yml), select **Run workflow** and choose `main`. Subsequent pushes to `main` run the workflow automatically.
-
-The deployment summary links to the live site. The default project URL for this repository is `https://yzmblog.github.io/helix-echo/`.
-
 ## License
 
 The Helix Echo code and original documentation are available under the [MIT License](LICENSE), copyright © 2026 Yzmblog. The sequence excerpts and the phylogenetic tree retain their original source terms. See [NCBI policies](https://www.ncbi.nlm.nih.gov/home/about/policies/) and the [Open Tree of Life source and study references](data/opentree.json).
