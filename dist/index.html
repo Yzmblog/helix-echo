@@ -193,7 +193,34 @@ html[lang=en] .card small{font-size:12px}
 .blind #species1:disabled{opacity:1;color:#d1a1ff}
 .blind #blind{border-color:var(--mint)}
 @media(max-width:650px){#blind{padding:0 10px;font-size:13px}.blind .match{justify-content:center}}
-</style></head><body>
+.trackTitle{position:relative;display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%}
+.trackTitle svg{color:var(--mint);width:22px;height:22px}
+#quickPick{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.trackTitle:focus-within{outline:2px solid var(--mint);outline-offset:4px;border-radius:6px}
+.solo .title{max-width:calc(100% - 52px)}
+.solo .count{font:14px var(--mono);color:var(--dim);margin-left:9px}
+.solo .card{gap:11px}
+.solo .card small{font-size:12px}
+@media(max-width:1100px) and (min-width:901px){.solo .card{gap:7px;padding-inline:10px}.solo .card svg{width:34px}.solo .card strong{font-size:14px}.solo .card small{font-size:12px}.solo .bp{display:none}}
+@media(max-width:650px){
+ .solo .title{max-width:calc(100% - 34px)}
+ .solo .kicker{font-size:10px;letter-spacing:.6px}
+ .solo .trackTitle{gap:6px}
+ .solo .trackTitle svg{width:17px}
+ .solo .trackTitle h1{font-size:clamp(16px,4.95vw,26px);line-height:1.4}
+ .solo .card{gap:7px}
+ .solo .count{font-size:12px;margin-left:5px}
+}
+@media(max-width:420px){
+ .solo .card,html[lang=en] .solo .card{display:flex;align-items:center;min-height:72px;padding:10px 7px}
+ .solo .card svg,html[lang=en] .solo .card svg{display:block;width:29px;height:29px}
+ .solo .card strong{font-size:13px}
+ .solo .card small{font-size:12px}
+ .solo .bp{display:none}
+ .solo .count{display:none}
+}
+@media(max-width:365px){html[lang=en] .solo .card svg{display:none}.solo .kicker{letter-spacing:.4px}}
+</style></head><body class="solo">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="start" viewBox="0 0 24 24"><path d="M6 4.6Q6 3 7.5 3.8L20 11.1Q21.5 12 20 12.9L7.5 20.2Q6 21 6 19.4Z"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></symbol>
@@ -203,8 +230,8 @@ html[lang=en] .card small{font-size:12px}
 <button class="btn primary" id="input"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-text="input">Enter DNA</span></button></div></header>
 <main>
 <nav class="modes" aria-label="Mode">
-<button id="compareMode" data-text="compareMode" aria-pressed="true">Compare species</button>
-<button id="soloMode" data-text="soloMode" aria-pressed="false">Sequence player</button>
+<button id="soloMode" data-text="soloMode" aria-pressed="true">Sequence player</button>
+<button id="compareMode" data-text="compareMode" aria-pressed="false">Compare species</button>
 </nav>
 <section class="compareOnly pair" id="pair">
 <div class="choose"><label for="species0">A</label><span class="picker"><select id="species0" data-label="pickA"></select><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span></div>
@@ -213,7 +240,7 @@ html[lang=en] .card small{font-size:12px}
 </section>
 <section class="stage" data-label="stage" aria-label="DNA music player">
 <div class="art"><canvas id="helix" aria-hidden="true"></canvas>
-<div class="title"><div class="kicker" id="latin"></div><h1 id="title"></h1><a id="source" rel="noopener noreferrer" target="_blank"></a></div>
+<div class="title"><div class="kicker" id="latin"></div><div class="trackTitle"><h1 id="title"></h1><svg class="soloOnly" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg><select class="soloOnly" id="quickPick" data-label="chooseTrack"></select></div><a id="source" rel="noopener noreferrer" target="_blank"></a></div>
 <div class="legend"><span style="--dot:#75f4d9">A</span><span style="--dot:#88bbff">C</span><span style="--dot:#ffbb7a">G</span><span style="--dot:#d1a1ff">T</span></div>
 </div>
 <div class="player">
@@ -238,7 +265,7 @@ html[lang=en] .card small{font-size:12px}
 <p class="explanation" data-text="disclaimer"></p>
 </div>
 <dialog id="sources" aria-labelledby="bothTitle"><div class="row"><h2 id="bothTitle" data-text="viewPair"></h2><button class="close" data-label="close">×</button></div><div id="references"></div><p class="small" data-text="provenance"></p></dialog>
-<div class="row lib soloOnly"><h2><span data-text="examples">Reference samples</span></h2><button class="btn plain" id="edit"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z"/></svg><span data-text="edit">View & edit DNA</span></button></div>
+<div class="row lib soloOnly"><h2><span data-text="examples">Reference samples</span><small class="count">20</small></h2><button class="btn plain" id="edit"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z"/></svg><span data-text="edit">View & edit DNA</span></button></div>
 <div class="library soloOnly" id="cards"></div>
 <footer><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span data-text="privacy">Audio is generated on this device. Your DNA stays here.</span></footer>
 </main>
@@ -247,14 +274,32 @@ html[lang=en] .card small{font-size:12px}
 <textarea id="raw" translate="no" data-label="dna" aria-label="DNA sequence" placeholder="GATCACAGGTCTATCACC…" spellcheck="false" autocorrect="off" autocomplete="off"></textarea>
 <div id="error" role="alert"></div><div class="row"><button id="clear" class="btn plain"><span data-text="clear">Clear</span></button><button id="compose" class="btn primary"><span data-text="compose">Generate & play</span></button></div></dialog>
 <dialog id="rules" aria-labelledby="ruletitle"><div class="row"><h2 id="ruletitle"><span data-text="rules">How does DNA become music?</span></h2><button class="close" data-label="close" aria-label="Close">×</button></div>
-<p data-copy="compareHelp"></p><p data-copy="soloHelp"></p><p data-copy="groups">Starting at the first base, each group of three makes one note. This grouping is a musical choice and does not imply a biological reading frame.</p>
+<p data-copy="soloHelp"></p><p data-copy="groups">Starting at the first base, each group of three makes one note. This grouping is a musical choice and does not imply a biological reading frame.</p>
 <p data-copy="pitch"><b>Pitch</b>　Assign A, C, T and G the values 0, 1, 2 and 3. Double the first value and add the second to pick a note from the D major pentatonic scale below, counting from zero.</p>
 <p style="font:14px/1.8 var(--mono)">D3　E3　F♯3　A3　B3<br>D4　E4　F♯4　A4　B4</p>
 <p data-copy="rhythm"><b>Rhythm</b>　The third base sets the duration and emphasis. T is a sixteenth note. C and A are eighth notes, with A louder. G is an accented dotted eighth note.</p>
 <p data-copy="chords"><b>Backing</b>　The first base of each eight-group phrase selects the bass and chord. Turn backing off to hear just the melody.</p>
-<p class="small" data-copy="sourceInfo">The four Sequence player samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.</p></dialog>
+<p data-copy="compareHelp"></p><p class="small" data-copy="sourceInfo">The Sequence player samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.</p></dialog>
 <script>
 const copy={
+  chooseTrack:['Choose a sequence','选择序列'],
+  plastid:['Plastid','质体'],
+  chimp:["Chimpanzee","黑猩猩"],
+  dog:["Dog","家犬"],
+  cat:["Cat","家猫"],
+  mouse:["House mouse","小鼠"],
+  chicken:["Chicken","鸡"],
+  zebrafish:["Zebrafish","斑马鱼"],
+  frog:["Clawed frog","非洲爪蟾"],
+  fly:["Fruit fly","果蝇"],
+  bee:["Honey bee","蜜蜂"],
+  octopus:["Octopus","普通章鱼"],
+  rice:["Rice","水稻"],
+  maize:["Maize","玉米"],
+  sunflower:["Sunflower","向日葵"],
+  ginkgo:["Ginkgo","银杏"],
+  pine:["Korean pine","红松"],
+  yeast:["Baker’s yeast","酿酒酵母"],
   blind:['Blind listen','随机盲听'],reveal:['Reveal species B','揭晓物种 B'],
   mystery:['Mystery species','未知物种'],concealed:['Species B is hidden','已隐藏物种 B 和分数'],
   listenBlind:['Listen for changes, then reveal B to check the result.','先听两段旋律，再揭晓 B 的物种和相同音符比例。'],
@@ -277,7 +322,7 @@ const copy={
   nextPhrase:["Next phrase","下一乐句"],
   different:["Different","不同"],
   base:["Base","碱基"],
-  soloHelp:["<b>Sequence player</b>　The four original samples and your own DNA use the three-base mapping below.","<b>序列播放器</b>　原来的四个示例和自定义 DNA 使用下方的三碱基映射规则。"],
+  soloHelp:["<b>Sequence player</b>　The reference samples and your own DNA use the three-base mapping below.","<b>序列播放器</b>　全部示例和自定义 DNA 使用下方的三碱基映射规则。"],
   brand:["Helix Echo","碱基回响"],
   language:["Language","语言"],
   help:["How it works","映射规则"],
@@ -310,7 +355,7 @@ const copy={
   pitch:["<b>Pitch</b>　Assign A, C, T and G the values 0, 1, 2 and 3. Double the first value and add the second to pick a note from the D major pentatonic scale below, counting from zero.","<b>音高</b>　把 A、C、T、G 依次记作 0、1、2、3。用前两位算出序号（第一位 × 2 ＋ 第二位），从 0 开始在 D 大调五声音阶里取音。"],
   rhythm:["<b>Rhythm</b>　The third base sets the duration and emphasis. T is a sixteenth note. C and A are eighth notes, with A louder. G is an accented dotted eighth note.","<b>节奏</b>　第三位决定时值和力度。T 是十六分音符，C 和 A 是八分音符，A 更响，G 是重读的附点八分音符。"],
   chords:["<b>Backing</b>　The first base of each eight-group phrase selects the bass and chord. Turn backing off to hear just the melody.","<b>伴奏</b>　每八组为一句，由句首碱基选择低音和和弦。试试关闭伴奏，单听序列本身的起伏。"],
-  sourceInfo:["The four Sequence player samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.","序列播放器的四段示例均取自 NCBI 参考序列的第 1–192 位，包括人类 1 号染色体末端（T2T-CHM13v2.0）。点击曲名下的编号可查看原始片段。含 N 的组让主旋律休止，最后一组缺位仅在作曲时按 A 计算。"],
+  sourceInfo:["The Sequence player samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.","序列播放器的示例均取自 NCBI 参考序列的第 1–192 位，包括人类 1 号染色体末端（T2T-CHM13v2.0）。点击曲名下的编号可查看原始片段。含 N 的组让主旋律休止，最后一组缺位仅在作曲时按 A 计算。"],
   multi:["Enter one FASTA record at a time.","一次只能播放一条 FASTA 记录。"],
   empty:["Enter a DNA sequence first.","请先输入一段 DNA。"],
   invalid:["Unrecognized character at position {n}. Use A, C, G, T or N.","第 {n} 位无法识别，请使用 A、C、G、T 或 N。"],
@@ -369,8 +414,25 @@ const samples=[
  {type:'mito',id:'NC_012920.1',key:'human',dna:'GATCACAGGTCTATCACCCTATTAACCACTCACGGGAGCTCTCCATGCATTTGGTATTTTCGTCTGGGGGGTATGCACGCGATAGCATTGCGAGACGCTGGAGCCGGAGCACCCTATGTCGCAGTATCTGTCTTTGATTCCTGCCTCATCCTATTATTTATCGCACCTACGTTCAATATTACAGGCGAACAT'},
  {type:'mito',id:'NC_001601.1',key:'whale',dna:'GTTAATTACTAATCAGCCCATGATCATAACATAACTGAGGTTTCATACATTTGGTATTTTTTTATTTTTTTTGGGGGGCTTGCACGGACTCCCCTATGACCCTAAAGGGTCTCGTCGCAGTCAGATAAATTGTAGCTGGGCCTGGATGTATTTGTTATTTGACTAGCACAACCAACATGTGCAATTAAATTA'},
  {type:'chloro',id:'NC_000932.1',key:'plant',dna:'ATGGGCGAACGACGGGAATTGAACCCGCGATGGTGAATTCACAATCCACTGCCTTAATCCACTTGGCTACATCCGCCCCTACGCTACTATCTATTCTTTTTTGTATTGTCTAAAAAAAAAAAAAAATACAAATTTCAATAAAAAATAAAAAAAGGTAGCAAATTCCACCTTATTTTTTTTCTAATAAAAAAT'},
- {type:'chromosome',id:'NC_060925.1',key:'telomere',dna:'CACCCTAAACCCTAACCCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCCTAAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCCTAACCCTAACCCTA'}
+ {type:'chromosome',id:'NC_060925.1',key:'telomere',dna:'CACCCTAAACCCTAACCCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCCTAAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCCTAACCCTAACCCTA'},
+ {"key":"chimp","type":"mito","id":"NC_001643.1","latin":"Pan troglodytes","dna":"GTTTATGTAGCTTACCCCCTCAAAGCAATACACTGAAAATGTTTCGACGGGTTTACATCACCCCATAAACAAACAGGTTTGGTCCTAGCCTTTCTATTAGCTCTTAGTAAGATTACACATGCAAGCATCCCCGCCCCGTGAGTCACCCTCTAAATCGCCATGATCAAAAGGAACAAGTATCAAGCACGCAGC","icon":"M11 19C10 3 38 3 37 19C47 12 48 31 37 29C37 46 11 46 11 29C0 31 1 12 11 19ZM17 25C9 14 21 11 24 17C27 11 39 14 31 25C44 41 4 41 17 25ZM19 21v1M29 21v1M20 32Q24 35 28 32M22 27h4"},
+ {"key":"dog","type":"mito","id":"NC_002008.4","latin":"Canis lupus familiaris","dna":"GTTAATGTAGCTTAATTAATAAAGCAAGGCACTGAAAATGCCAAGATGAGTCGCACGACTCCATAAACATAAAGGTTTGGTCCTAGCCTTCCTATTAGTTTTTAGTAGACTTACACATGCAAGCCTCCACGCCCCAGTGAGAATGCCCTTAAAATCACCAGTGATCTAAAGGAGCAGGTATCAAGCACACTC","icon":"M13 12Q24 6 35 12L38 30Q38 42 24 42Q10 42 10 30ZM13 12C5 6 1 31 5 31Q10 30 12 23M35 12C43 6 47 31 43 31Q38 30 36 23M17 22v2M31 22v2M20 30Q24 27 28 30L24 34ZM18 35Q21 38 24 34Q27 38 30 35"},
+ {"key":"cat","type":"mito","id":"NC_001700.1","latin":"Felis catus","dna":"GGACTAATGACTAATCAGCCCATGATCACACATAACTGTGGTGTCATGCATTTGGTATTTTTTATTTTTAGGGGGTCGAACTTGCTATGACTCAGCTATGACCTAAAGGTCCTGACTCAGTCAAATATATTGTTGCTGGGCTTATTCTCTATGCGGGGTCTCCACACGCACAGACAGTCAGGGTGCTATTCA","icon":"M7 25L7 6L18 14Q24 12 30 14L41 6V25Q45 41 24 41Q3 41 7 25ZM14 24l4 1M34 24l-4 1M21 30h6l-3 3ZM4 29l10 2M4 36l10-2M44 29l-10 2M44 36l-10-2"},
+ {"key":"mouse","type":"mito","id":"NC_005089.1","latin":"Mus musculus","dna":"GTTAATGTAGCTTAATAACAAAGCAAAGCACTGAAAATGCTTAGATGGATAATTGTATCCCATAAACACAAAGGTTTGGTCCTGGCCTTATAATTAATTAGAGGTAAAATTACACATGCAAACCTCCATAGACCGGTGTAAAATCCCTTAAACATTTACTTAAAATTTAAGGAGAGGGTATCAAGCACATTA","icon":"M10 24C-6 13 16-3 20 16Q24 15 28 16C32-3 54 13 38 24Q38 31 26 41H22Q10 31 10 24ZM17 27v1M31 27v1M21 36H27L24 39ZM5 32l11 2M7 38l10-1M43 32l-11 2M41 38l-10-1"},
+ {"key":"chicken","type":"mito","id":"NC_001323.1","latin":"Gallus gallus","dna":"AATTTTATTTTTTAACCTAACTCCCCTACTAAGTGTACCCCCCCTTTCCCCAGGGGGGGTATACTATGCATAATCGTGCATACATTTATATACCACATATATTATGGTACCGGTAATATATACTATATATGTACTAAACCCATTATATGTATACGGGCATTAACCTATATTCCACATTTCTCCCAATGTCCA","icon":"M7 15L17 21Q25 28 26 15C28 4 41 13 39 22C39 41 13 42 10 27L5 22L12 24ZM39 17L46 20L39 22M28 11C22 5 30 3 32 8C34 2 41 6 37 12M34 16v1M16 27Q23 32 30 25M21 37v6h5M29 36v6h5"},
+ {"key":"zebrafish","type":"mito","id":"NC_002333.2","latin":"Danio rerio","dna":"ACGGCCGGCGACAATTTATATGTCAATGTTTTAGTAATTTACAATTAAGACAGACATGCACTGTATTGATACATTAATCATACATAAAATGCATGCTCTAATTTTTACATATGCATGTGCAAGCATATACATATGTGTGGATACACACGTATGTGCTTTGTCACATGTATGTACTGGTTACATATTATGCAT","icon":"M4 24Q19 5 36 20L45 14L43 24L45 34L36 28Q19 43 4 24ZM12 23h1M16 16Q23 24 16 32M19 20h14M20 24h16M19 28h14M17 15l8-5 5 6"},
+ {"key":"frog","type":"mito","id":"NC_001573.1","latin":"Xenopus laevis","dna":"ACGTATGCACTAAGTCATGCTAATGCTCTATATACATTCTATGTATAATGAGCATAAATTTAATTTCCCCACGTAACATATTTTATGGTTATATACATTCTATGTATAATGAGCATAAATTTAATTTCCCCACGAATAATATTTACAATTAAACATCAAGAATTCAACAATTTATAAAATTTATTACAAACA","icon":"M5 26Q5 22 9 19C3 6 21 5 21 16H27C27 5 45 6 39 19Q43 22 43 26C43 41 5 41 5 26ZM14 15v2M34 15v2M11 26Q24 36 37 26M21 22h.5M26 22h.5"},
+ {"key":"fly","type":"mito","id":"NC_024511.2","latin":"Drosophila melanogaster","dna":"AATGAATTGCCTGATAAAAAGGATTACCTTGATAGGGTAAATCATGCAGTTTTCTGCATTCATTGACTGATTTATATATTATTTATAAAGATGATTTTATATTTAATAGAATTAAACTATTTCTAAAAGTATCAAAAACTTTTGTGCATCATACACCAAAATATATTTACAAAAAGATAAGCTAATTAAGCT","icon":"M20 14C13 3 35 3 28 14Q33 35 24 43Q15 35 20 14ZM20 15C-2 9 2 42 12 33L20 21M28 15C50 9 46 42 36 33L28 21M7 28L19 17M41 28L29 17M20 26h8M20 32h8M18 4l4 3M30 4l-4 3"},
+ {"key":"bee","type":"mito","id":"NC_001566.1","latin":"Apis mellifera ligustica","dna":"ATTTATATAGTTTAAAAAAAACATTATATTTTCAATATAAAAATAATTAAATTTAATTTATAAATATAATTAAGTCAAATTTAATTTAAATAATCTAAAAATTATTTATTAATAAAGAAATATTAATAAATAAAGCTTCTAACTTTAACTCTAGATTCATAAATAATCTATATTTCTTATTATATAAATTAA","icon":"M13 23C3 42 39 46 39 26C39 12 19 12 13 23ZM22 17C3-8 2 20 15 21M25 15C15-3 42 3 33 17M19 19Q14 31 25 38M26 16Q21 30 33 36M33 23h.5M11 29L5 33L12 34M37 19l5-6"},
+ {"key":"octopus","type":"mito","id":"NC_006353.1","latin":"Octopus vulgaris","dna":"ATGACTCGAAATCCATTTCATTTAGTTGAATTTAGACCCTGACCATTAACAGGATCCATAAGAGCTTTATTTTTAACAACAGGACTTTCCTCATGATTTCACAATTATGAAAATACCCTTATTTTTTTTGGTTTACTACTTATAATTTTAACCATAATTCAATGATGACGTGATATTATTCGAGAAAGTACA","icon":"M14 25C2 0 46 0 34 25C41 23 39 34 45 30M14 25C7 23 9 34 3 30M16 27C10 30 17 40 6 38M32 27C38 30 31 40 42 38M20 28C14 34 26 42 14 43M28 28C34 34 22 42 34 43M18 20v2M30 20v2M22 24Q24 26 26 24"},
+ {"key":"rice","type":"plastid","id":"NC_001320.1","latin":"Oryza sativa · Japonica","dna":"CCCAATATCTTGCTTCAGCAAGATATTGGGTATTTCTAGCTTTCCTTTCTTCAAAAATTGCTATATGTTAGCAGAAAAGCCTTATCCATTAAGAGATGGAACTTCAAGAGCAGCTAGGTCTAGAGGGAAGTTGTGAGCATTACGTTCGTGCATTACTTCCATACCAAGATTAGCACGGTTGATGATATCAGC","icon":"M9 43Q32 25 22 5M14 38Q18 23 6 16Q7 30 14 38M20 32Q32 20 41 26Q30 28 20 32M23 25Q13 23 15 14Q22 15 23 25M24 20Q26 10 35 12Q34 20 24 20M23 13Q15 10 18 3Q25 6 23 13"},
+ {"key":"maize","type":"chloro","id":"NC_001666.2","latin":"Zea mays","dna":"GAAATACCCAATATCCTGTTGGAACAAGATATTGGGTATTTCCGGCTTTCCTTCCTTCAAAAATTCCTATATGTTTAGGAGAAAAACCTTATCCATTAAGGTAAGGAACTTCAAGAGCAGCTAGGTCTAGAGGGAAGTTGTGAGCATTACGTTCGTGCATTACCTCCATACCAAGATTAGCACGGTTGATGA","icon":"M15 27C12 2 31-4 34 14L32 26M22 40C8 36 13 24 6 18Q25 22 26 43M26 43Q41 33 40 16Q25 25 23 33M16 14H34M16 20H33M22 7L21 26M28 7L27 28"},
+ {"key":"sunflower","type":"chloro","id":"NC_007977.1","latin":"Helianthus annuus","dna":"GGCGAACGACGGGAATTGAACCCGCGCATGGTGGATTCACAATCCACTGCCTTGATCCACTTGGCTACATCCGCCCCTCTACTATTATCTAGTATTACTATATTTTTCCATTAACATAAAAAAGCATATTCTTTCTCATTTTTATTGAATAAATAAAAGTAATAAATAAGCAAAATTTTCATTTTTATCTAG","icon":"M24 11a8 8 0 1 0 .1 0M19 10Q24-5 29 10Q42 2 34 15Q49 19 34 24Q42 37 29 29Q24 44 19 29Q6 37 14 24Q-1 19 14 15Q6 2 19 10ZM24 36V45Q26 35 39 35Q35 43 24 44"},
+ {"key":"ginkgo","type":"chloro","id":"NC_016986.1","latin":"Ginkgo biloba","dna":"CAAGTCTTTGATATTCTTTGTTTGGGCGAACGACGGGGATTGAACCCGCGCGTGGTGGATTCACAATCCACTGCCTTAATCCACTTGGCTACGTCCGCCCTATTATTATTCACATTTTATTATTCACATTTGTTGAACAGAATACAAGTATAACTTGAATGAAACAGTACCAATGTGGATAGAGCAACACTG","icon":"M24 43Q21 25 4 21Q3 9 20 5L24 15L28 5Q45 9 44 21Q29 25 24 38M24 36Q21 21 9 14M24 36Q27 21 39 14M24 36Q23 20 16 10M24 36Q25 20 32 10"},
+ {"key":"pine","type":"chloro","id":"NC_004677.2","latin":"Pinus koraiensis","dna":"GGTTAGCACGATTAATGATATCAGCCCAAGTGTTAATTACACGGCCTTGACTGTCAACTACAGATTGGTTGAAATTGAATCCATTTAGGTTGAAAGCCATAGTGCTTATGCCTAGAGCGGTAAACCAGATACCTGCTACGGGCCAAGCAGCTAAGAAGAAATGTAAAGAACGGGAGTTGTTGAAACTAGCAT","icon":"M24 4L11 19H17L7 30H15L4 40H44L33 30H41L31 19H37ZM24 37V45M17 19H26M15 30H29"},
+ {"key":"yeast","type":"mito","id":"NC_001224.1","latin":"Saccharomyces cerevisiae · S288c","dna":"TTCATAATTAATTTTTTATATATATATTATATTATAATATTAATTTATATTATAAAAATAATATTTATTATTAAAATATTTATTCTCCTTTCGGGGTTCCGGCTCCCGTGGCCGGGCCCCGGAATTATTAATTAATAATAAATTATTATTAATAATTATTTATTATTTTATCATTAAAATATATAAATAAAA","icon":"M11 15C-2 34 24 50 33 33Q40 21 27 16Q18 9 11 15ZM27 15C21 2 43 2 42 14Q41 23 32 20M13 21Q6 32 22 35M17 24a4 4 0 1 0 .1 0M29 26h.5M33 10h1"}
 ];
+const customIndex=samples.length;
 const alphabet='ACTG', scale=[50,52,54,57,59,62,64,66,69,71], names=['D3','E3','F♯3','A3','B3','D4','E4','F♯4','A4','B4'];
 function parseDNA(raw){
  const lines=raw.trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
@@ -484,11 +546,11 @@ const player=new Audio();
 let active=0,song,url='',time=0,current=-1,raf=0,version=0;
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s)%60).padStart(2,'0');
 const cards=samples.map((s,i)=>{
- const b=document.createElement('button');b.className='card';b.style.setProperty('--ink',['#75f4d9','#88bbff','#bcdf83','#f4b97e'][i]);
- b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="'+icons[i]+'"/></svg><div><strong></strong><small></small></div>';
+ const b=document.createElement('button');b.className='card';b.style.setProperty('--ink',['#75f4d9','#88bbff','#bcdf83','#f4b97e','#eab588','#ebb995','#d2a1ff','#a2c9ff','#fbab93','#84dbff','#95e29e','#a6c9fa','#ffd275','#e5a2d7','#e4dc90','#aadc7a','#ffd473','#f9c784','#7ad6ad','#d3acff'][i]);
+ b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="'+(s.icon||icons[i])+'"/></svg><div><strong></strong><small></small></div>';
  b.onclick=()=>selectTrack(i,true);$('cards').append(b);return b;
 });
-let blind=false,comparing=true, pair=[species[0],species[1]],listenMode='alternate',shownSide=-1;
+let blind=false,comparing=false, pair=[species[0],species[1]],listenMode='alternate',shownSide=-1;
 function commonName(s){return s.name[language==='zh'?1:0]}
 function ncbiLink(s){
  return 'https://www.ncbi.nlm.nih.gov/nuccore/'+s.id+'?from='+s.from+'&to='+s.to+'&report=fasta';
@@ -691,8 +753,11 @@ async function start(){
 }
 function trackLabels(){
  const s=samples[active],src=$('source');
- $('title').textContent=translate(s.key)+(active<3?' · '+translate(s.type):'');
- $('latin').textContent=(latin[active]||translate('customDNA')).toUpperCase();
+ $('title').textContent=translate(s.key)+(s.type&&s.type!=='chromosome'?' · '+translate(s.type):'');
+ const menu=$('quickPick');
+ menu.replaceChildren(...samples.map((v,i)=>new Option(translate(v.key),String(i))));
+ menu.value=String(active);
+ $('latin').textContent=(s.latin||latin[active]||translate('customDNA')).toUpperCase();
  if(s.id){
    src.textContent=s.id+'  /  1–'+s.dna.length+' bp';
    src.href='https://www.ncbi.nlm.nih.gov/nuccore/'+s.id+'?from=1&to='+s.dna.length+'&report=fasta';
@@ -730,6 +795,7 @@ function selectTrack(i,auto,ratio=0){
  $('total').textContent=fmt(song.duration);$('notice').textContent='';
  paintHelix();display(song.duration*ratio);if(auto)start();
 }
+$('quickPick').onchange=e=>selectTrack(Number(e.target.value),true);
 $('play').onclick=()=>{if(player.paused)start();else{player.pause();state(false);display(player.currentTime)}};
 player.onended=()=>{state(false);display(song.duration)};
 $('prev').onclick=()=>skip(-1);
@@ -751,7 +817,7 @@ $('clear').onclick=()=>{$('raw').value='';$('error').textContent='';$('raw').foc
 $('compose').onclick=()=>{
  try{
    const dna=parseDNA($('raw').value);scoreDNA(dna);
-   samples[4]={key:'custom',dna};$('editor').close();selectTrack(4,true);
+   samples[customIndex]={key:'custom',dna};$('editor').close();selectTrack(customIndex,true);
  }catch(e){$('error').textContent=e.message}
 };
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -764,7 +830,7 @@ for(const code of ['en','zh'])$(code).onclick=()=>{
 let preferred='en';
 try{preferred=localStorage.getItem('helix.language')||'en'}catch{}
 setLanguage(preferred);
-loadPair(false);
+selectTrack(0,false);
 
 </script>
 </body></html>

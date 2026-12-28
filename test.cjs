@@ -3,11 +3,15 @@ const raw=fs.readFileSync('dist/index.html','utf8').split('<script>')[1].split('
 const {samples,parseDNA,scoreDNA,render,wavPCM,species,matches,compareScore}=new Function(raw+';return {samples,parseDNA,scoreDNA,render,wavPCM,species,matches,compareScore}')();
 assert.equal(parseDNA('>a\n Ac tG \ntN'),'ACTGTN');
 for(const bad of ['','NNN','ACTU','>a\nAA\n>b\nTT','A'.repeat(769)])assert.throws(()=>parseDNA(bad));
-assert.deepEqual(samples.map(s=>s.id),["NC_012920.1","NC_001601.1","NC_000932.1","NC_060925.1"]);
+assert.deepEqual(samples.slice(0,4).map(s=>s.id),["NC_012920.1","NC_001601.1","NC_000932.1","NC_060925.1"]);
 assert.equal(scoreDNA(samples[0].dna).notes[0].pitch,6);
 assert.equal(scoreDNA(samples[3].dna).notes[0].pitch,2);
 assert.throws(()=>parseDNA('AC?'),/position 3/);
+assert.equal(samples.length,20);
+assert.equal(new Set(samples.map(s=>s.id)).size,20);
+assert.equal(new Set(samples.map(s=>s.key)).size,20);
 for(const s of samples){
+ assert.match(s.dna,/^[ACGT]{192}$/);
  assert.equal(parseDNA(s.dna).length,192);
  const song=scoreDNA(s.dna);assert.equal(song.notes.length,64);
  const data=render(song), bytes=wavPCM(data);
