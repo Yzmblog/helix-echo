@@ -1309,12 +1309,6 @@ function paintAtmosphere(){
    c.globalAlpha=1;c.globalCompositeOperation='destination-out';
    c.fillStyle=fade;c.fillRect(0,0,w,h);c.globalCompositeOperation='lighter';
  }
- // At small widths the side margins disappear. Bring a strand across the header.
- c.save();c.translate(0,phone?68:84);c.rotate(-Math.PI/2);c.scale(-1,1);
- const center=phone?-6:3;
- ribbon(w,phone?206:410,phone?21:44,-.115*artTime,'#8cbcff',phone?.105:.083,
-   u=>[center+Math.cos(u*6.28+artTime*.06)*(phone?19:58),.19*Math.sin(u*6.28+artTime*.06)]);
- c.restore();
  c.globalAlpha=1;c.globalCompositeOperation='source-over';
 }
 function paintHelix(){
