@@ -33,9 +33,23 @@ Each note comes from three bases. The first two select pitch and the third sets 
 
 ## Compare species
 
-Choose two mammals. **A then B** alternates the same 16 positions for each species before moving on. The transport buttons skip by phrase. **A only** and **B only** play one species continuously. **Blind listen** picks a different B and conceals its identity, scores and difference markers until you reveal it. WAV export uses the current mode and settings after reveal.
+### Evolution Tree
+
+The interactive tree is the [Open Tree of Life](https://browse.opentreeoflife.org/about/developer-resources) induced subtree for the 12 taxa in the COX1 collection. It uses synthesis **opentree16.1**, taxonomy **3.7draft3**. The [saved response](data/opentree.json) includes the 12 taxonomy IDs in sample order, the exact Newick string, supporting study references, and the API request. The application checks the correspondence between each tip and its scientific name, including the subspecies for dog and western lowland gorilla.
+
+Only branching order is shown. The renderer removes unary nodes, rotates siblings and spaces the tips for legibility. Branch lengths have no time or distance units. The highlighted paths meet at the pair's most recent common ancestor. No ancestral sequences or branch dates are inferred from the audio. Pick A or B, select a tip to hear it and open **Compare melodies** to keep the same pair.
+
+### Melody Comparison
+
+Choose two mammals. **A then B** alternates the same 16 positions for each species before moving on. The transport buttons skip by phrase. **A only** and **B only** play one species continuously. **Together** places A and B on separate stereo sides. The shared grid marks identical pitches once, with different pitches represented by a circle and a diamond. Each bar selects one of the 12 phrases. **Hear differences** plays A and B in order only at the changed positions of that phrase, with added space between pairs. **Blind listen** picks a different B and conceals its identity, scores and difference markers until you reveal it. WAV export uses the current mode and settings after reveal.
 
 Every A, C, T or G plays D4, E4, A4 or B4 respectively. Timing, accents and gain use the same rules for all species. No accompaniment is added in this mode. The percentage is the number of matching pitches at corresponding positions divided by 192. This is also the fraction of matching bases by construction. Perceived resemblance can differ. A short mitochondrial segment alone cannot establish evolutionary relationships.
+
+### Blind Test
+
+Each round shows A and hides B and C. The app samples a reference, a pair that has a strictly closer relative on the displayed tree, and one of the six contiguous 32-base windows of the COX1 excerpt. The clip order B/C is randomized. The three clips use identical timing, sound and gain settings. A closer relative shares a more recent common ancestor with A. Pairs with the same common ancestor are excluded. There is no filter favoring agreement between the tree and the music.
+
+After listening, choose the clip that sounds closer. The result separates your choice, tree proximity, and the count of equal pitches in that window, including possible ties. Only submitted choices are recorded. The history uses local browser storage when available and otherwise stays in memory. The CSV contains the three accessions, one-based COX1 window, sound settings, choice, tree result and matching pitch counts. It contains no custom DNA. These are personal listening observations, not evidence of population-level performance.
 
 ### COX1 sources
 
@@ -58,4 +72,4 @@ Each clip is the first 192 bases of the mitochondrial cytochrome c oxidase subun
 
 ## Checks
 
-Run `node test.cjs` from the project root. The tests cover input validation, deterministic audio, all 20 player samples, the 12 COX1 tracks and all ordered comparison combinations. No packages are required. The Git tag `before-homologs` preserves the previous bilingual player.
+Run `node test.cjs` from the project root. The tests cover input validation, deterministic audio, all 20 player samples, the 12 COX1 tracks and all ordered comparison combinations. They also check the tree snapshot, all 1,320 ordered triples of distinct taxa and every possible 32-note listening window. No packages are required. The Git tag `before-homologs` preserves the previous bilingual player.

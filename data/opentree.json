@@ -1,0 +1,50 @@
+{
+  "source": "https://api.opentreeoflife.org/v3/tree_of_life/induced_subtree",
+  "method": "POST",
+  "version_source": "https://api.opentreeoflife.org/v3/tree_of_life/about",
+  "synth_id": "opentree16.1",
+  "taxonomy_version": "3.7draft3",
+  "date_created": "2025-12-20 00:55:58",
+  "request": {
+    "ott_ids": [
+      770315,
+      417950,
+      417953,
+      158484,
+      770295,
+      542509,
+      271555,
+      226190,
+      226193,
+      247333,
+      563166,
+      490099
+    ],
+    "label_format": "name_and_id"
+  },
+  "result": {
+    "broken": {},
+    "newick": "((((((((((((((((((((((((((((((Mus_musculus_ott542509)mrcaott102ott321218)mrcaott102ott542521)mrcaott102ott348560)mrcaott102ott542525)mrcaott102ott185328)mrcaott102ott289304)mrcaott102ott23039)mrcaott102ott1729)mrcaott102ott456651)mrcaott102ott125766)mrcaott102ott38119,((((((((((Rattus_norvegicus_ott271555)mrcaott92106ott182319)mrcaott92106ott577539)mrcaott8118ott92106)mrcaott8118ott106786)mrcaott8118ott167547)mrcaott8118ott366063)mrcaott8118ott106790)mrcaott8118ott993024)mrcaott8118ott606407)mrcaott8118ott211375)mrcaott102ott8118)mrcaott102ott283439)Muridae_ott816256)mrcaott102ott739)mrcaott42ott102)mrcaott42ott55942)mrcaott42ott45197)Muroidea_ott839752)Myomorpha_ott7067181)mrcaott42ott254702)mrcaott42ott48903)mrcaott42ott38834)mrcaott42ott10477)Rodentia_ott864593)mrcaott42ott29157)Glires_ott392220)mrcaott42ott30082,((((((((((((((((((((((((((Homo_sapiens_ott770315)mrcaott83926ott3607676)mrcaott83926ott3607681)mrcaott83926ott3607671)mrcaott83926ott3607678)Homo_ott770309)mrcaott83926ott3607732)mrcaott83926ott3607689)mrcaott83926ott3607716)mrcaott83926ott3607687,(Pan_troglodytes_ott417950,Pan_paniscus_ott158484)Pan_ott417957)mrcaott83926ott84217,((Gorilla_gorilla_gorilla_ott417953)Gorilla_gorilla_ott417965)Gorilla_ott417969)Homininae_ott312031)mrcaott83926ott3607873)mrcaott83926ott3607876,((((Pongo_abelii_ott770295)Pongo_ott417949)Ponginae_ott1082538)mrcaott770295ott3607692)mrcaott770295ott3607719)mrcaott83926ott770295)mrcaott83926ott3607728)mrcaott83926ott6145147)mrcaott83926ott96938)mrcaott83926ott3607702)mrcaott786ott83926)mrcaott786ott3607729)Catarrhini_ott842867)Simiiformes_ott386195)Haplorrhini_ott702152)mrcaott786ott3428)Primates_ott913935)Primatomorpha_ott6520519)Euarchontoglires_ott392222,(((((((((((((((((((((Bos_taurus_ott490099)mrcaott490099ott6146187)mrcaott354607ott374748)mrcaott73074ott354607)mrcaott73074ott1054629)mrcaott24247ott73074)Bovinae_ott346071)Bovidae_ott768677)mrcaott20474ott233507)mrcaott1548ott20474)Pecora_ott403912)Ruminantia_ott986971,(((((((((((((((((((((Balaenoptera_physalus_ott226193)mrcaott226193ott226198)mrcaott44568ott226193,(Balaenoptera_musculus_ott226190)mrcaott226190ott313151)mrcaott44568ott226190)mrcaott44568ott800320)mrcaott44568ott3612210)mrcaott44568ott3612259)mrcaott44568ott4118749)mrcaott44568ott6145900)mrcaott44568ott6146026)mrcaott44568ott3615459)mrcaott44568ott397243)mrcaott44568ott3615461)Mysticeti_ott800314)mrcaott44568ott3616017)mrcaott44568ott4119411)mrcaott44568ott6145853)mrcaott5256ott44568)mrcaott5256ott3615450)Cetacea_ott698424)Whippomorpha_ott7655791)mrcaott5256ott4944931)mrcaott1548ott5256)mrcaott1548ott21987)Artiodactyla_ott622916)mrcaott1548ott3021)mrcaott1548ott4942547)mrcaott1548ott4942380)mrcaott1548ott3607484)mrcaott1548ott6790,(((((((((((((((((((((Canis_lupus_familiaris_ott247333)Canis_lupus_ott247341)mrcaott47497ott3612500)mrcaott47497ott684074)mrcaott47497ott247331)mrcaott47497ott3612503)mrcaott47497ott3612501)mrcaott47497ott3612579)mrcaott47497ott110766)mrcaott47497ott77889)mrcaott47497ott3612592)mrcaott47497ott3612591)mrcaott47497ott3612589)mrcaott47497ott3612516)mrcaott47497ott3612596)mrcaott47497ott3612529)mrcaott47497ott3612617)Canidae_ott770319)Caniformia_ott827263,((((((((((((((Felis_catus_ott563166)mrcaott54737ott563166)mrcaott54737ott983177)mrcaott54737ott983179)Felis_ott563165)mrcaott54737ott86166)mrcaott54737ott86162)mrcaott54737ott442049)mrcaott54737ott86175)mrcaott54737ott86170)mrcaott54737ott660452)Felidae_ott563159)mrcaott19397ott194349)mrcaott6940ott19397)Feliformia_ott827259)mrcaott4697ott6940)Carnivora_ott44565)mrcaott4697ott263949)mrcaott1548ott4697)Laurasiatheria_ott392223)Boreoeutheria_ott5334778;",
+    "supporting_studies": [
+      "pg_1428@tree2855",
+      "pg_2688@tree6240",
+      "pg_2859@tree6643",
+      "ot_1366@Tr98763",
+      "pg_2741@tree6645",
+      "pg_2656@tree6185",
+      "pg_1600@tree3231",
+      "pg_2816@tree6556",
+      "ot_328@tree1",
+      "ot_1504@Tr74597",
+      "pg_2812@tree6545",
+      "pg_2647@tree6169",
+      "ot_1344@Tr105486",
+      "ot_2370@tree2",
+      "pg_1927@tree6215",
+      "pg_2587@tree5998",
+      "pg_1981@tree4052",
+      "ot_1150@tree1",
+      "ot_278@tree1"
+    ]
+  }
+}

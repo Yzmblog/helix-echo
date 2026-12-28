@@ -220,6 +220,147 @@ html[lang=en] .card small{font-size:12px}
  .solo .count{display:none}
 }
 @media(max-width:365px){html[lang=en] .solo .card svg{display:none}.solo .kicker{letter-spacing:.4px}}
+/* COX1 views */
+.treeOnly,.melodyOnly,.quizOnly,.solo .subviews,.view-quiz .stage,.view-quiz #rankings,.view-quiz #pair,.view-tree #rankings,.view-melody #helix,.view-tree .timeline,.view-tree .readout{display:none}
+.comparing.view-tree .treeOnly,.comparing.view-melody .melodyOnly,.comparing.view-quiz .quizOnly{display:block}
+.subviews{display:flex;gap:5px;margin:0 0 17px;flex-wrap:wrap}
+.subviews button{font-size:14px;font-weight:550;padding:10px 16px;color:#b9c2d5;border:1px solid transparent}
+.subviews [aria-pressed=true]{color:var(--mint);background:#173237;border-color:#3d726e}
+.spread,.actionSet,.keys,.keys>span,.trialVotes{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.spread{justify-content:space-between}
+#treePane a,#quiz a,#treeSources a{color:var(--mint);text-decoration:none}
+#treePane a:hover,#quiz a:hover,#treeSources a:hover{text-decoration:underline}
+.view-tree .stage{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-rows:1fr auto}
+#treePane{grid-row:1/3;padding:20px 22px 14px;background:#0e1622aa;border-right:1px solid var(--line);font-size:13px}
+#treePane .btn{font-size:13px;padding:0 4px;height:32px}
+#branches{display:grid;grid-template-columns:1fr 52%;align-items:stretch;margin:9px 0 6px;gap:3px}
+#lines{width:100%;height:100%;min-height:0;stroke-linecap:round;stroke-linejoin:round}
+#lines path{vector-effect:non-scaling-stroke}
+#tips{display:grid;grid-template-rows:repeat(12,1fr)}
+#tips button{font-size:14px;text-align:left;justify-content:flex-start;gap:7px;padding:0 8px;height:35px;border-radius:8px}
+#tips button b{flex:none;width:20px;font:13px var(--mono);text-align:center;color:var(--dim)}
+#tips button[data-side="0"],#tips button[data-side="0"] b,#setA[aria-pressed=true]{background:#163438;color:var(--mint)}
+#tips button[data-side="1"],#tips button[data-side="1"] b,#setB[aria-pressed=true]{background:#302540;color:#d7b3ff}
+#tips button.audible:after{content:'♪';margin-left:auto}
+.view-tree .art{height:100%;min-height:210px}
+.view-tree .player{padding:0 21px 17px}
+.view-tree .compareBar{flex-direction:column;align-items:flex-start;gap:10px}
+.view-tree #hint{font-size:13px}
+.view-tree .settings{gap:12px;flex-wrap:wrap;padding:12px 0}
+.view-tree #speed{width:90px}
+.view-tree .controls{height:75px}
+.view-tree .transport{gap:3px}
+.view-tree .controls>.btn{font-size:13px;padding:0 9px}
+.view-tree .controls>.btn span{display:none}
+.view-tree #openMelody{display:flex;width:100%}
+.view-tree #treeNote{color:var(--dim);margin:0;font-size:13px}
+#treeSources{width:min(94vw,620px)}
+#taxaLinks{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:14px}
+#scorePane{padding:22px 32px 0}
+.view-melody .art{background:none;height:auto;padding:13px 32px 0}
+.view-melody .title{position:static;display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.view-melody .title h1{font-size:17px;letter-spacing:0}
+.view-melody #latin{display:none}
+.view-melody .player{background:transparent}
+.view-melody .compareBar{padding-top:10px}
+.view-melody .timeline{height:34px}
+.view-melody .readout{height:38px}
+.keys{font-size:13px;gap:18px}.keys>span{gap:7px}
+.sameKey,.aKey,.bKey{display:inline-block;position:relative;z-index:1;flex:none}
+.sameKey{width:19px;height:7px;background:#afbbcf;border-radius:5px}
+.aKey{width:11px;height:11px;background:var(--mint);border-radius:50%}
+.bKey{width:10px;height:10px;background:#d1a1ff;transform:rotate(45deg);border-radius:2px}
+#pitchGrid{display:grid;grid-template-columns:29px repeat(16,minmax(0,1fr));margin:14px 0;font:12px var(--mono);color:#afbad0}
+.beat,.pitchAxis{display:grid;text-align:center;grid-template-rows:repeat(4,32px) 26px;align-items:center;position:relative}
+.beat:nth-child(4n+2){border-left:1px solid #ffffff1f}
+.beat.changed{background:#ffb56d0c;color:#ffc49e}
+.beat .lane{position:relative;height:100%;display:grid;place-items:center}
+.lane:before{content:'';background:var(--line);height:1px;position:absolute;inset:50% 0 auto}
+.beat .sameKey{width:min(22px,65%)}
+.beat.cursor{background:#84dec422;box-shadow:inset 0 -2px var(--mint);color:#fff}
+.cursor[data-voice="0"] .aKey,.cursor[data-voice="1"] .bKey,.cursor .sameKey,.cursor[data-voice="2"] i{outline:2px solid #fff;outline-offset:3px}
+.scoreActions{font-size:14px;color:#f7c095}
+.actionSet .btn{height:34px;font-size:13px;padding:0 12px}.actionSet .btn:not(.primary){color:#f1f3fa}
+#phraseRail{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin-top:10px}
+#phraseRail button{flex-direction:column;gap:5px;padding:4px 0;color:#b7c1d4;font:12px var(--mono);border-radius:5px}
+#phraseRail button[aria-pressed=true]{background:#253f4a;color:white;box-shadow:0 2px var(--mint)}
+#phraseRail i{width:93%;height:24px;background:#ffffff0c;display:flex;align-items:flex-end;border-radius:3px;overflow:hidden}
+#phraseRail b{display:block;background:#eeb77d;width:100%}
+#diffCount{font-size:13px}
+#quiz{background:radial-gradient(ellipse at 50% 0,#203049,#111725 74%);border:1px solid var(--line);padding:32px;border-radius:22px}
+#quiz h2{font-size:clamp(20px,3vw,28px)}
+#quiz p,#trialStats,#quizStatus,#trialCount{color:#b6c3d7;font-size:14px;line-height:1.7}
+.trialClips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.trialClips button{position:relative;display:flex;flex-direction:column;padding:23px 12px 18px;background:#101927;border:1px solid var(--line);gap:10px;overflow:hidden}
+.trialClips button:hover,.trialClips button[aria-pressed=true]{border-color:var(--mint);background:#162b35}
+.trialClips strong{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#22374b;color:var(--mint);font:22px var(--mono)}
+.trialClips small{color:#afc1d9;font-size:13px}
+.trialClips .progress{background:var(--mint);position:absolute;left:0;bottom:0;height:3px}
+.trialVotes .btn{background:#203344;color:var(--mint)}
+.btn:disabled{opacity:.45;cursor:default}
+#reveal,.trialFoot{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+#reveal .answers{display:flex;gap:16px 32px;flex-wrap:wrap}
+.answers strong{margin-left:10px;color:var(--mint)}
+#reveal a{font:13px var(--mono)}
+#reveal .sourceItem{margin:11px 0}
+@media(max-width:980px){
+ .view-tree .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #treePane{padding:14px}
+ #branches{grid-template-columns:1fr 60%}
+ .view-tree .player{padding-inline:14px}
+ .view-tree .transport button{width:32px;height:35px}
+ .view-tree .transport .play{width:46px;height:46px}
+ .view-tree .time{font-size:12px}
+ .view-tree .time i{margin:0 4px}
+ .view-tree .compareBar .listenModes button{padding-inline:8px}
+ .view-tree .settings{gap:5px}.view-tree .speed{width:100%}.view-tree #speed{flex:1}
+}
+@media(max-width:800px){
+ .view-tree .stage{display:block}
+ #branches{grid-template-columns:1fr minmax(50%,170px)}
+ #treePane{border:none;border-bottom:1px solid var(--line)}
+ .view-tree .art{height:auto;min-height:0;background:none}
+ .view-tree #helix,.view-tree #latin{display:none}
+ .view-tree .title{position:static;margin:13px 15px 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 14px}
+ .view-tree .title h1{font-size:17px}
+ .view-tree .compareBar{padding-top:10px}
+ .view-tree .compareBar .listenModes{width:100%}.view-tree .compareBar .listenModes button{flex:1}
+ .view-tree .settings{gap:10px}
+ .view-tree .player{padding-bottom:12px}
+ .view-melody .compareBar{flex-direction:column;align-items:stretch}
+ .view-melody .listenModes button{padding-inline:6px;flex:1}
+}
+@media(max-width:650px){
+ .subviews{display:grid;grid-template-columns:1fr 1.4fr .85fr;gap:3px;margin-bottom:12px}
+ .subviews button{font-size:13px;line-height:1.25;padding:7px 3px}
+ #treePane h2,#scorePane h2{font-size:16px}
+ #treePane{padding:13px 11px 8px}
+ #treePane .listenModes button{font-size:13px;padding-inline:8px}
+ #tips button{height:36px;padding:0 4px;font-size:13px;gap:3px}
+ #treePane .row{gap:6px}
+ #branches{margin:4px 0}
+ #treePane .btn,#treePane a,.view-tree #treeNote{font-size:12px}
+ #scorePane{padding:15px 13px 0}.view-melody .art{padding:13px 15px 0}
+ .keys{gap:11px}.keys>span{gap:5px}
+ #pitchGrid{grid-template-columns:23px repeat(16,minmax(0,1fr));font-size:11px;margin:8px 0}
+ .beat,.pitchAxis{grid-template-rows:repeat(4,26px) 23px}
+ .beat .aKey{width:9px;height:9px}.beat .bKey{width:8px;height:8px}
+ .view-melody .listenModes button{font-size:12px;padding:7px 3px}
+ #phraseRail{gap:2px}
+ #quiz{padding:18px 13px}.trialClips{grid-template-columns:1fr;gap:9px;margin:14px 0}
+ .trialClips button{flex-direction:row;padding:12px;text-align:left;justify-content:flex-start;font-size:14px}
+ .trialClips small{margin-left:auto}.trialClips strong{width:33px;height:33px;font-size:17px}
+ .trialVotes{width:100%}.trialVotes button{flex:1;font-size:13px}
+ #taxaLinks{grid-template-columns:1fr}
+}
+@media(max-width:390px){.subviews button{font-size:12px}.keys{font-size:12px;gap:7px}.actionSet .btn{padding-inline:8px}.view-melody .listenModes{flex-wrap:wrap}.view-melody .listenModes button{flex:1 0 40%}}
+
+.view-melody #openMelody,.view-tree #mix,.view-tree #blind,.blind #scorePane,.solo #openMelody{display:none}
+.comparing .art,.comparing .player{min-width:0}
+.comparing .title{max-width:calc(100% - 30px)}
+.view-tree h1{overflow-wrap:anywhere}
+#treePane .treeInstructions{color:var(--dim);line-height:1.5;font-size:13px;margin:7px 0}
+@media(max-width:800px){.view-tree #treeNote{margin-top:6px}}
 </style></head><body class="solo">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="start" viewBox="0 0 24 24"><path d="M6 4.6Q6 3 7.5 3.8L20 11.1Q21.5 12 20 12.9L7.5 20.2Q6 21 6 19.4Z"/></symbol>
@@ -233,19 +374,43 @@ html[lang=en] .card small{font-size:12px}
 <button id="soloMode" data-text="soloMode" aria-pressed="true">Sequence player</button>
 <button id="compareMode" data-text="compareMode" aria-pressed="false">Compare species</button>
 </nav>
+<nav class="compareOnly subviews" aria-label="COX1">
+<button id="treeTab" data-text="treeView">Evolution Tree</button>
+<button id="melodyTab" data-text="melodyView">Melody Comparison</button>
+<button id="quizTab" data-text="quizView">Blind Test</button>
+</nav>
+<section id="quiz" class="quizOnly">
+<div class="row spread"><div><div class="kicker">COX1 · 32 bp</div><h2 data-text="question"></h2></div><span id="trialCount"></span></div>
+<p data-text="trialGuide"></p>
+<div class="trialClips" id="trialClips"></div>
+<div class="row spread"><div class="trialVotes"><button id="voteB" class="btn" data-text="voteB"></button><button id="voteC" class="btn" data-text="voteC"></button></div><span id="quizStatus" role="status"></span></div>
+<div id="reveal" hidden></div>
+<div class="row spread trialFoot"><span id="trialStats"></span><button id="exportTrials" class="btn" data-text="exportTrials"></button></div>
+</section>
 <section class="compareOnly pair" id="pair">
 <div class="choose"><label for="species0">A</label><span class="picker"><select id="species0" data-label="pickA"></select><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span></div>
 <div class="choose"><label for="species1">B</label><span class="picker"><select id="species1" data-label="pickB"></select><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span></div>
 <div class="match" aria-live="polite"><strong id="identity"></strong><span id="matchCount"></span></div>
 </section>
 <section class="stage" data-label="stage" aria-label="DNA music player">
+<section class="treeOnly" id="treePane">
+<div class="row spread"><h2 data-text="mammals"></h2><div class="listenModes"><button id="setA" data-text="setA"></button><button id="setB" data-text="setB"></button></div></div>
+<p class="treeInstructions" data-text="branchHint"></p><div id="branches"><svg id="lines" aria-hidden="true" viewBox="0 0 1000 1200" preserveAspectRatio="none"></svg><div id="tips"></div></div>
+<div class="row spread"><a href="https://tree.opentreeoflife.org/" target="_blank" rel="noopener noreferrer">Open Tree of Life 16.1</a><button class="btn plain" id="treeInfo" data-text="treeInfo"></button></div>
+<p id="treeNote" data-text="treeNote"></p></section>
+<section class="melodyOnly" id="scorePane">
+<div class="row spread"><h2 id="phraseTitle"></h2><div class="keys"><span><i class="sameKey"></i><span data-text="shared"></span></span><span><i class="aKey"></i>A</span><span><i class="bKey"></i>B</span></div></div>
+<div id="pitchGrid" role="img"></div>
+<div class="row spread scoreActions"><span id="diffCount"></span><div class="actionSet"><button class="btn" id="maxPhrase" data-text="maxPhrase"></button><button class="btn" id="differencePlay" data-text="differencePlay"></button></div></div>
+<div class="kicker" style="margin:14px 0 0;letter-spacing:1px" data-text="phraseLegend"></div><div class="phraseRail" id="phraseRail"></div>
+</section>
 <div class="art"><canvas id="helix" aria-hidden="true"></canvas>
 <div class="title"><div class="kicker" id="latin"></div><div class="trackTitle"><h1 id="title"></h1><svg class="soloOnly" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg><select class="soloOnly" id="quickPick" data-label="chooseTrack"></select></div><a id="source" rel="noopener noreferrer" target="_blank"></a></div>
 <div class="legend"><span style="--dot:#75f4d9">A</span><span style="--dot:#88bbff">C</span><span style="--dot:#ffbb7a">G</span><span style="--dot:#d1a1ff">T</span></div>
 </div>
 <div class="player">
 <div class="compareOnly compareBar">
-<div class="listenModes"><button id="aOnly" data-text="onlyA">A only</button><button id="alternate" data-text="alternate">A then B</button><button id="bOnly" data-text="onlyB">B only</button></div>
+<div class="listenModes"><button id="aOnly" data-text="onlyA">A only</button><button id="alternate" data-text="alternate">A then B</button><button id="bOnly" data-text="onlyB">B only</button><button id="mix" data-text="mix"></button></div>
 <span id="hint"></span></div>
 <div class="row readout"><div id="triplet"></div><span id="position"></span></div>
 <div class="timeline"><canvas id="roll"></canvas><input id="seek" type="range" min="0" max="1000" value="0" data-label="seek" aria-label="Playback position"></div>
@@ -257,13 +422,18 @@ html[lang=en] .card small{font-size:12px}
 <label class="speed"><span data-text="tempo">Tempo</span><input type="range" min="60" max="150" value="94" id="speed"><output id="bpm">94 BPM</output></label>
 <button class="btn compareOnly" id="blind">Blind listen</button>
 <label class="toggle"><span data-text="backing">Backing</span><input type="checkbox" role="switch" id="backing" checked></label>
-</div><div id="notice" role="alert"></div>
+</div><button class="btn primary treeOnly" id="openMelody" data-text="openMelody"></button><div id="notice" role="alert"></div>
 </div></section>
 <div class="compareOnly" id="rankings">
 <div class="row lib"><h2 id="versus"></h2><button class="btn plain" id="inspect" data-text="viewPair">View both sequences</button></div>
 <div class="speciesList" id="speciesList"></div>
 <p class="explanation" data-text="disclaimer"></p>
 </div>
+<dialog id="treeSources" aria-labelledby="treeHeading">
+<div class="row"><h2 id="treeHeading" data-text="treeInfo"></h2><button class="close" data-label="close">×</button></div>
+<p data-text="treeMethod"></p><p><a href="https://browse.opentreeoflife.org/about/developer-resources" target="_blank" rel="noopener noreferrer">Open Tree of Life · opentree16.1</a></p>
+<div id="taxaLinks"></div>
+<p class="small" data-text="treeFoot"></p><button class="btn" id="treeDownload" data-text="downloadTree"></button></dialog>
 <dialog id="sources" aria-labelledby="bothTitle"><div class="row"><h2 id="bothTitle" data-text="viewPair"></h2><button class="close" data-label="close">×</button></div><div id="references"></div><p class="small" data-text="provenance"></p></dialog>
 <div class="row lib soloOnly"><h2><span data-text="examples">Reference samples</span><small class="count">20</small></h2><button class="btn plain" id="edit"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z"/></svg><span data-text="edit">View & edit DNA</span></button></div>
 <div class="library soloOnly" id="cards"></div>
@@ -279,9 +449,55 @@ html[lang=en] .card small{font-size:12px}
 <p style="font:14px/1.8 var(--mono)">D3　E3　F♯3　A3　B3<br>D4　E4　F♯4　A4　B4</p>
 <p data-copy="rhythm"><b>Rhythm</b>　The third base sets the duration and emphasis. T is a sixteenth note. C and A are eighth notes, with A louder. G is an accented dotted eighth note.</p>
 <p data-copy="chords"><b>Backing</b>　The first base of each eight-group phrase selects the bass and chord. Turn backing off to hear just the melody.</p>
-<p data-copy="compareHelp"></p><p class="small" data-copy="sourceInfo">The Sequence player samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.</p></dialog>
+<p data-copy="compareHelp"></p><p data-copy="treeMethod"></p><p data-copy="quizHelp"></p><p class="small" data-copy="sourceInfo">The Sequence player samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.</p></dialog>
 <script>
 const copy={
+  seeTree:['Show closer pair on tree','在树上查看较近的一对'],
+  treeAB:['A and B alternate every 16 notes.','每 16 个音交替播放 A 和 B。'],
+  treeSolo:['Playing the selected 192-base COX1 segment.','单独播放选中物种的 192 位 COX1 片段。'],
+  stopClip:['Stop','停止'],
+  treeView:["Evolution Tree","进化树"],
+  melodyView:["Melody Comparison","旋律对比"],
+  quizView:["Blind Test","盲测"],
+  treeInfo:["Tree sources","树的数据来源"],
+  mammals:["12 mammals","12 种哺乳动物"],
+  setA:["Set A","选择 A"],
+  setB:["Set B","选择 B"],
+  treeMethod:["This subtree comes from the Open Tree of Life synthesis (opentree16.1, OTT 3.7draft3). The display retains the branching order for the 12 named taxa, collapsing paths with only one descendant in this selection. Spacing is for readability. It does not encode time or genetic distance.","这棵子树取自 Open Tree of Life 综合树（opentree16.1，OTT 3.7draft3）。保留 12 个分类单元之间的分支关系，合并仅有一个入选后代的连续节点。枝长只用于排版，不表示分化时间或遗传距离。"],
+  treeFoot:["The tree and the COX1 recordings have independent sources. Tap a name above to inspect its taxonomy. The highlighted fork is the most recent common ancestor of A and B in this tree.","进化树与 COX1 音乐来自不同数据源。点击上方学名可核对分类记录。高亮分叉点表示 A 和 B 在这棵树上的最近共同祖先。"],
+  downloadTree:["Download source tree · Newick","下载原始树 · Newick"],
+  branchHint:["Select A or B, then a species to hear its COX1. The highlighted paths meet at their most recent common ancestor.","先选 A 或 B，再点击树上的物种试听 COX1。两条高亮路径交汇于最近共同祖先。"],
+  treeNote:["Branch lengths are unscaled.","枝长不表示时间或遗传距离。"],
+  openMelody:["Compare melodies","对比旋律"],
+  shared:["Shared","相同"],
+  phraseTitle:["Phrase {n} / 12","第 {n} / 12 句"],
+  maxPhrase:["Most differences","差异最多的一句"],
+  differencePlay:["Hear differences","只听差异"],
+  diffCount:["{n} of 16 notes differ","16 个音中有 {n} 个不同"],
+  phraseLegend:["Differences per phrase","各句不同的音符数"],
+  mix:["Together","同步合奏"],
+  mixHint:["A plays on the left, B on the right. Shared notes line up in the center.","A 偏左，B 偏右。重合的音在中间。"],
+  diffHint:["Changed positions only, A followed by B.","仅播放不同位置，每个位置先听 A，再听 B。"],
+  question:["Which sounds closer to A?","哪一段听起来更像 A？"],
+  trialGuide:["Listen to the same 32 positions from three species. Play all three clips, then choose B or C to reveal the species and their relationships.","三段音乐取自三个物种的同一段 32 个位置。听完三段后选 B 或 C，揭晓物种和亲缘关系。"],
+  voteB:["B sounds closer","B 更像 A"],
+  voteC:["C sounds closer","C 更像 A"],
+  trialCount:["Round {n}","第 {n} 轮"],
+  exportTrials:["Export my rounds · CSV","导出本机记录 · CSV"],
+  nextTrial:["Next round","下一轮"],
+  reference:["Reference","参照"],
+  hiddenSpecies:["Hidden species","隐藏物种"],
+  heard:["Heard","已听完"],
+  trialMatches:["{n} / 32 pitches match A","与 A 相同的音有 {n} / 32"],
+  yourPick:["Your choice","你的选择"],
+  closerTree:["Closer on the tree","树上亲缘更近"],
+  closerAudio:["More matching pitches","相同音符更多"],
+  equalPitch:["Tie","相同"],
+  replayPair:["Compare A with {n}","对比 A 和 {n}"],
+  resultNote:["The tree comparison uses the more recent common ancestor. Pitch counts cover only the 32 positions you heard.","亲缘关系按最近共同祖先判断。音符重合数只统计刚才听到的 32 个位置。"],
+  trialStats:["{n} choices matched the tree · stored locally","{n} 次选择与树一致 · 仅存本机"],
+  trialSession:["{n} choices matched the tree · this session","{n} 次选择与树一致 · 仅限本次会话"],
+  quizHelp:["Blind Test draws three taxa whose tree relationship is unambiguous and one shared 32-base block. The clips use the same sound and tempo. Only your submitted answers contribute to the local history.","盲测随机抽取三个树上远近可区分的物种，以及共同的 32 个位置，使用相同音色和速度。只统计你在本机实际提交的答案。"],
   chooseTrack:['Choose a sequence','选择序列'],
   plastid:['Plastid','质体'],
   chimp:["Chimpanzee","黑猩猩"],
@@ -393,6 +609,77 @@ const species=[
  {"id":"NC_001700.1","latin":"Felis catus","from":6216,"to":6407,"name":["Cat","家猫"],"dna":"ATGTTCATAAACCGGTGACTATTTTCAACTAATCACAAAGATATTGGTACTCTTTACCTTTTATTCGGTGCCTGAGCTGGCATGGTGGGGACTGCTCTTAGTCTTCTAATCCGGGCCGAACTGGGCCAACCTGGTACACTACTAGGAGATGATCAGATTTACAATGTAATCGTCACTGCCCATGCTTTTGTA"},
  {"id":"NC_006853.1","latin":"Bos taurus","from":5687,"to":5878,"name":["Cattle","牛"],"dna":"ATGTTCATTAACCGCTGACTATTCTCAACCAGCCATAAAGATATTGGTACCCTTTATCTACTATTTGATGCTTGGGCCGGTATAGTAGGAACAGCTCTAAGCCTTCTAATTCGCGCTGAATTAGGCCAACCCGGAACTCTGCTCGGAGACGACCAAATCTACAACGCAGTTGTAACCGCACACGCATTTGTA"}
 ];
+// Snapshot of the induced subtree. Source request and supporting studies are in data/opentree.json.
+const treeVersion="opentree16.1", ottIds=[770315,417950,417953,158484,770295,542509,271555,226190,226193,247333,563166,490099];
+const newick="((((((((((((((((((((((((((((((Mus_musculus_ott542509)mrcaott102ott321218)mrcaott102ott542521)mrcaott102ott348560)mrcaott102ott542525)mrcaott102ott185328)mrcaott102ott289304)mrcaott102ott23039)mrcaott102ott1729)mrcaott102ott456651)mrcaott102ott125766)mrcaott102ott38119,((((((((((Rattus_norvegicus_ott271555)mrcaott92106ott182319)mrcaott92106ott577539)mrcaott8118ott92106)mrcaott8118ott106786)mrcaott8118ott167547)mrcaott8118ott366063)mrcaott8118ott106790)mrcaott8118ott993024)mrcaott8118ott606407)mrcaott8118ott211375)mrcaott102ott8118)mrcaott102ott283439)Muridae_ott816256)mrcaott102ott739)mrcaott42ott102)mrcaott42ott55942)mrcaott42ott45197)Muroidea_ott839752)Myomorpha_ott7067181)mrcaott42ott254702)mrcaott42ott48903)mrcaott42ott38834)mrcaott42ott10477)Rodentia_ott864593)mrcaott42ott29157)Glires_ott392220)mrcaott42ott30082,((((((((((((((((((((((((((Homo_sapiens_ott770315)mrcaott83926ott3607676)mrcaott83926ott3607681)mrcaott83926ott3607671)mrcaott83926ott3607678)Homo_ott770309)mrcaott83926ott3607732)mrcaott83926ott3607689)mrcaott83926ott3607716)mrcaott83926ott3607687,(Pan_troglodytes_ott417950,Pan_paniscus_ott158484)Pan_ott417957)mrcaott83926ott84217,((Gorilla_gorilla_gorilla_ott417953)Gorilla_gorilla_ott417965)Gorilla_ott417969)Homininae_ott312031)mrcaott83926ott3607873)mrcaott83926ott3607876,((((Pongo_abelii_ott770295)Pongo_ott417949)Ponginae_ott1082538)mrcaott770295ott3607692)mrcaott770295ott3607719)mrcaott83926ott770295)mrcaott83926ott3607728)mrcaott83926ott6145147)mrcaott83926ott96938)mrcaott83926ott3607702)mrcaott786ott83926)mrcaott786ott3607729)Catarrhini_ott842867)Simiiformes_ott386195)Haplorrhini_ott702152)mrcaott786ott3428)Primates_ott913935)Primatomorpha_ott6520519)Euarchontoglires_ott392222,(((((((((((((((((((((Bos_taurus_ott490099)mrcaott490099ott6146187)mrcaott354607ott374748)mrcaott73074ott354607)mrcaott73074ott1054629)mrcaott24247ott73074)Bovinae_ott346071)Bovidae_ott768677)mrcaott20474ott233507)mrcaott1548ott20474)Pecora_ott403912)Ruminantia_ott986971,(((((((((((((((((((((Balaenoptera_physalus_ott226193)mrcaott226193ott226198)mrcaott44568ott226193,(Balaenoptera_musculus_ott226190)mrcaott226190ott313151)mrcaott44568ott226190)mrcaott44568ott800320)mrcaott44568ott3612210)mrcaott44568ott3612259)mrcaott44568ott4118749)mrcaott44568ott6145900)mrcaott44568ott6146026)mrcaott44568ott3615459)mrcaott44568ott397243)mrcaott44568ott3615461)Mysticeti_ott800314)mrcaott44568ott3616017)mrcaott44568ott4119411)mrcaott44568ott6145853)mrcaott5256ott44568)mrcaott5256ott3615450)Cetacea_ott698424)Whippomorpha_ott7655791)mrcaott5256ott4944931)mrcaott1548ott5256)mrcaott1548ott21987)Artiodactyla_ott622916)mrcaott1548ott3021)mrcaott1548ott4942547)mrcaott1548ott4942380)mrcaott1548ott3607484)mrcaott1548ott6790,(((((((((((((((((((((Canis_lupus_familiaris_ott247333)Canis_lupus_ott247341)mrcaott47497ott3612500)mrcaott47497ott684074)mrcaott47497ott247331)mrcaott47497ott3612503)mrcaott47497ott3612501)mrcaott47497ott3612579)mrcaott47497ott110766)mrcaott47497ott77889)mrcaott47497ott3612592)mrcaott47497ott3612591)mrcaott47497ott3612589)mrcaott47497ott3612516)mrcaott47497ott3612596)mrcaott47497ott3612529)mrcaott47497ott3612617)Canidae_ott770319)Caniformia_ott827263,((((((((((((((Felis_catus_ott563166)mrcaott54737ott563166)mrcaott54737ott983177)mrcaott54737ott983179)Felis_ott563165)mrcaott54737ott86166)mrcaott54737ott86162)mrcaott54737ott442049)mrcaott54737ott86175)mrcaott54737ott86170)mrcaott54737ott660452)Felidae_ott563159)mrcaott19397ott194349)mrcaott6940ott19397)Feliformia_ott827259)mrcaott4697ott6940)Carnivora_ott44565)mrcaott4697ott263949)mrcaott1548ott4697)Laurasiatheria_ott392223)Boreoeutheria_ott5334778;";
+// The saved response has plain labels, no quoted names, lengths or annotations.
+// Retain every split, collapse unary nodes, and rotate children for stable display.
+function readTree(text){
+ const tokens=text.match(/[(),;]|[^(),;]+/g);let i=0;
+ function node(){
+   const children=[];
+   if(tokens[i]==='('){
+     do{i++;children.push(node())}while(tokens[i]===',');
+     if(tokens[i++]!==')')throw Error('Invalid tree');
+   }
+   const label=tokens[i++];
+   if(children.length===1)return children[0];
+   if(!children.length){
+     const id=ottIds.indexOf(Number(label.split('_ott').pop()));
+     if(id<0||!label.startsWith(species[id].latin.replaceAll(' ','_')+'_ott'))throw Error('Unexpected tree tip '+label);
+     return {label,id,ids:[id],children};
+   }
+   children.sort((a,b)=>Math.min(...a.ids)-Math.min(...b.ids));
+   return {label,children,ids:children.flatMap(c=>c.ids)};
+ }
+ const root=node();
+ if(tokens[i]!==';'||i!==tokens.length-1||new Set(root.ids).size!==species.length||root.ids.length!==species.length)throw Error('Incomplete tree');
+ return root;
+}
+const phylogeny=readTree(newick);
+function commonBranch(a,b){
+ let node=phylogeny,child;
+ while((child=node.children.find(c=>c.ids.includes(a)&&c.ids.includes(b))))node=child;
+ return node;
+}
+// Only nested, distinct common-ancestor splits define a closer relative.
+function closer(a,b,c){
+ const ab=commonBranch(a,b),ac=commonBranch(a,c);
+ if(ab===ac)return null;
+ return ac.ids.includes(b)?1:2;
+}
+function makeTrial(ref,random=Math.random){
+ const choices=[];
+ for(let b=0;b<species.length;b++)for(let c=b+1;c<species.length;c++)
+   if(b!==ref&&c!==ref&&closer(ref,b,c)!==null)choices.push([b,c]);
+ const pick=choices[Math.floor(random()*choices.length)];
+ if(random()<.5)pick.reverse();
+ const ids=[ref,...pick],offset=32*Math.floor(random()*6);
+ return {ids,offset,near:closer(...ids),answer:null,heard:[false,false,false]};
+}
+function excerptMatches(a,b,from,count){
+ return matches({dna:species[a].dna.slice(from,from+count)},{dna:species[b].dna.slice(from,from+count)});
+}
+function clipScore(id,offset,bpm){
+ const unit=15/bpm;
+ const notes=compareScore([species[id]],'aOnly',bpm).notes.slice(offset,offset+32).map((n,i)=>({...n,at:i*unit}));
+ return {notes,unit,duration:32*unit+.7,comparison:true};
+}
+function changedNotes(pair,phrase){
+ const start=phrase*16;
+ return Array.from({length:16},(_,i)=>start+i).filter(i=>pair[0].dna[i]!==pair[1].dna[i]);
+}
+function differenceScore(pair,phrase,bpm){
+ const notes=[],unit=15/bpm;
+ const original=compareScore(pair,'alternate',bpm).notes;
+ changedNotes(pair,phrase).forEach((pos,j)=>{
+   for(let side=0;side<2;side++){
+     const n=original[phrase*32+side*16+pos%16];
+     notes.push({...n,at:(6*j+2*side)*unit,len:2*unit,vel:.86});
+   }
+ });
+ return {notes,unit,comparison:true,duration:notes.length*3*unit+.5};
+}
 function matches(a,b){
  return Array.from(a.dna).reduce((count,base,i)=>count+Number(base===b.dna[i]),0);
 }
@@ -404,7 +691,7 @@ function compareScore(pair,mode='alternate',bpm=94){
      for(let pos=start;pos<start+16;pos++){
        const group=pair[side].dna[pos],pitch={A:5,C:6,T:8,G:9}[group];
        notes.push({side,pos,group,pitch,at:notes.length*unit,len:unit,
-         vel:pos%4===0?.94:.76,differs:group!==pair[1-side].dna[pos]});
+         vel:pos%4===0?.94:.76,differs:pair.length>1&&group!==pair[1-side].dna[pos]});
      }
    }
  }
@@ -496,7 +783,11 @@ function render(song,mode='bell',backing=true,rate=24000){
  for(let i=0;i<notes.length;i++){
    const n=notes[i];if(n.pitch<0)continue;
    const pitch=scale[n.pitch],pan=(n.pitch-4.5)*.052;
-   add(pitch,n.at,n.vel*(i%8===0?1.13:i%2?.89:1),pan,mode,n.len*.91);
+   const amp=n.vel*(i%8===0?1.13:i%2?.89:1);
+   if(n.other!==undefined){
+     add(pitch,n.at,amp*.67,-.86,mode,n.len*.91);
+     add(scale[n.other],n.at,amp*.67,.86,mode,n.len*.91);
+   }else add(pitch,n.at,amp,pan,mode,n.len*.91);
    if(!backing)continue;
    if(i%8===0 || notes[i-1].pitch<0){
      const chord=[[38,50,57,64],[35,47,54,62],[31,47,54,57],[33,45,52,59]][alphabet.indexOf(n.group[0])];
@@ -551,6 +842,222 @@ const cards=samples.map((s,i)=>{
  b.onclick=()=>selectTrack(i,true);$('cards').append(b);return b;
 });
 let blind=false,comparing=false, pair=[species[0],species[1]],listenMode='alternate',shownSide=-1;
+let view='tree',targetSide=1,phraseIndex=-1,diffPhrase=-1;
+const sides=['aOnly','bOnly'];
+const tr=translate;
+function setView(next){
+ stopClip();blind=false;document.body.classList.remove('blind');view=next;
+ if(listenMode==='mix'&&view!=='melody')listenMode='alternate';
+ if(next==='quiz'){
+   clearPlayer();setMode(true);
+   if(!trial)newTrial();else paintTrial();
+ }else loadPair(false);
+}
+function setViewClasses(){
+ for(const name of ['tree','melody','quiz']){
+   const selected=comparing&&view===name;
+   document.body.classList.toggle('view-'+name,selected);
+   $(name+'Tab').setAttribute('aria-pressed',String(selected));
+ }
+}
+for(const v of ['tree','melody','quiz'])$(v+'Tab').onclick=()=>setView(v);
+$('openMelody').onclick=()=>{listenMode='alternate';setView('melody')};
+$('treeInfo').onclick=()=>$('treeSources').showModal();
+function downloadBlob(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+$('treeDownload').onclick=()=>downloadBlob(new Blob([newick],{type:'text/plain'}),'helix-'+treeVersion+'.nwk');
+$('taxaLinks').innerHTML=species.map((s,i)=>'<a target="_blank" rel="noopener noreferrer" href="https://tree.opentreeoflife.org/taxonomy/browse?id='+ottIds[i]+'">'+s.latin+' · '+ottIds[i]+'</a>').join('');
+for(const [side,key] of ['setA','setB'].entries())$(key).onclick=()=>{targetSide=side;drawTree()};
+function drawTree(){
+ const selected=pair.map(s=>species.indexOf(s));
+ $('setA').setAttribute('aria-pressed',String(targetSide===0));
+ $('setB').setAttribute('aria-pressed',String(targetSide===1));
+ const tree=phylogeny,ancestor=commonBranch(...selected),coords=new Map();
+ function place(node,level){
+   const ys=node.children.map(c=>place(c,level+1));
+   const x=node.children.length?35+level*150:997;
+   const y=ys.length?(ys[0]+ys[ys.length-1])/2:tree.ids.indexOf(node.id)*100+50;
+   coords.set(node,{x,y});return y;
+ }
+ place(tree,0);
+ const rails=[],paths=[],joints=[];
+ for(const [node,{x,y}] of coords){
+   for(const child of node.children){
+     const point=coords.get(child),on=selected.map(id=>child.ids.includes(id)),hot=on[0]!==on[1];
+     const stroke=hot?(on[0]?'#91f5de':'#cfabff'):'#516177';
+     (hot?paths:rails).push('<path d="M'+x+' '+y+' V'+point.y+' H'+point.x+'" stroke="'+stroke+'" stroke-width="'+(hot?2.8:1.35)+'"/>');
+   }
+   if(node.children.length)joints.push('<circle cx="'+x+'" cy="'+y+'" r="'+(node===ancestor?16:9)+'" stroke="none" fill="'+(node===ancestor?'#ffca86':'#8496ae')+'"/>');
+ }
+ $('lines').innerHTML=rails.concat(paths,joints).join('');
+ $('tips').replaceChildren(...tree.ids.map(id=>{
+   const btn=document.createElement('button'),side=selected.indexOf(id);
+   btn.dataset.side=side;btn.innerHTML='<b>'+(side<0?'▷':'AB'[side])+'</b>'+commonName(species[id]);
+   btn.onclick=()=>{
+     const next=side<0?targetSide:side;
+     pair[next]=species[id];listenMode=sides[next];targetSide=1-next;
+     loadPair(true);
+     $('tips').children[tree.ids.indexOf(id)].focus({preventScroll:true});
+   };
+   return btn;
+ }));
+}
+function phraseStart(p){return p*(listenMode==='alternate'?32:16)*15/Number($('speed').value)}
+function goPhrase(p,auto){
+ const at=phraseStart(p);
+ if(diffPhrase!==-1){loadPair(auto,at);return}
+ if(url)player.currentTime=at;
+ display(at);if(auto)start();
+}
+function drawPhrase(p){
+ phraseIndex=p;
+ const changes=changedNotes(pair,p);
+ $('phraseTitle').textContent=tr('phraseTitle',p+1);
+ $('diffCount').textContent=tr('diffCount',changes.length);
+ $('differencePlay').disabled=!changes.length;
+ const pitch={A:'D4',C:'E4',T:'A4',G:'B4'},axis=['B4','A4','E4','D4'];
+ let html='<div class="pitchAxis">'+axis.map(n=>'<span>'+n+'</span>').join('')+'</div>';
+ const descriptions=[];
+ for(let i=p*16;i<(p+1)*16;i++){
+   const [a,b]=pair.map(s=>pitch[s.dna[i]]);
+   descriptions.push((i+1)+' · A '+a+' · B '+b);
+   html+='<div class="beat '+(a===b?'':'changed')+'">';
+   for(const n of axis)html+='<div class="lane">'+(a===n||b===n?'<i class="'+(a===b?'sameKey':a===n?'aKey':'bKey')+'"></i>':'')+'</div>';
+   html+='<span>'+(i+1)+'</span></div>';
+ }
+ $('pitchGrid').innerHTML=html;$('pitchGrid').setAttribute('aria-label',descriptions.join(', '));
+ const counts=Array.from({length:12},(_,i)=>changedNotes(pair,i).length);
+ $('phraseRail').replaceChildren(...counts.map((k,i)=>{
+   const b=document.createElement('button');
+   b.setAttribute('aria-pressed',String(i===p));b.setAttribute('aria-label',tr('phraseTitle',i+1)+' · '+tr('diffCount',k));
+   b.innerHTML='<i><b style="height:'+k/16*100+'%"></b></i><span>'+(i+1)+'</span>';
+   b.onclick=()=>goPhrase(i,!player.paused);
+   return b;
+ }));
+ $('maxPhrase').onclick=()=>goPhrase(counts.indexOf(Math.max(...counts)),!player.paused);
+}
+function glow(n){
+ if(view==='tree'){
+   for(const b of $('tips').children)b.classList.toggle('audible',+b.dataset.side===n.side);
+   return;
+ }
+ if(blind||view!=='melody')return;
+ const p=Math.floor(n.pos/16);
+ if(p!==phraseIndex)drawPhrase(p);
+ $('pitchGrid').querySelector('.cursor')?.classList.remove('cursor');
+ const el=$('pitchGrid').children[n.pos%16+1];
+ el.classList.add('cursor');el.dataset.voice=listenMode==='mix'&&diffPhrase<0?2:n.side;
+}
+$('differencePlay').onclick=()=>{
+ if(phraseIndex<0||!changedNotes(pair,phraseIndex).length)return;
+ const p=phraseIndex;
+ clearPlayer();diffPhrase=p;
+ song=differenceScore(pair,p,+$('speed').value);
+ $('total').textContent=fmt(song.duration);$('hint').textContent=tr('diffHint');
+ for(const id of ['aOnly','alternate','bOnly','mix'])$(id).setAttribute('aria-pressed','false');
+ display(0);start();
+};
+function makeComparison(){
+ const bpm=+$('speed').value;
+ const score=compareScore(pair,listenMode==='mix'?'aOnly':listenMode,bpm);
+ if(listenMode==='mix'){
+   const b=compareScore(pair,'bOnly',bpm);
+   score.notes.forEach((n,i)=>{n.other=b.notes[i].pitch});
+ }
+ return score;
+}
+
+const audition=new Audio(),historyKey='helix.rounds.'+treeVersion;
+let trial=null,clipURL='',listening=-1,clipFrame=0,rounds=[],persistent=true;
+try{
+ const saved=JSON.parse(localStorage.getItem(historyKey)||'[]');
+ if(Array.isArray(saved))rounds=saved.filter(r=>Array.isArray(r.ids)&&r.ids.length===3&&new Set(r.ids).size===3&&r.ids.every(i=>Number.isInteger(i)&&species[i])&&[1,2].includes(r.answer)&&closer(...r.ids)!==null&&[0,32,64,96,128,160].includes(r.offset));
+}catch{persistent=false}
+function newTrial(){
+ stopClip();
+ trial=makeTrial(Math.floor(Math.random()*species.length));
+ trial.bpm=Number($('speed').value);trial.voice=$('instrument').value;
+ paintTrial();
+}
+function stopClip(){
+ cancelAnimationFrame(clipFrame);audition.pause();listening=-1;
+ audition.onended=null;
+ if(clipURL){audition.removeAttribute('src');audition.load();URL.revokeObjectURL(clipURL);clipURL=''}
+}
+function playClip(side){
+ const again=listening===side;
+ stopClip();
+ if(again){paintTrial();return}
+ listening=side;
+ const score=clipScore(trial.ids[side],trial.offset,trial.bpm);
+ const audio=wavPCM(render(score,trial.voice,false));
+ clipURL=URL.createObjectURL(new Blob([audio],{type:'audio/wav'}));
+ const token=clipURL;audition.src=clipURL;paintTrial();
+ function step(){
+   if(token!==clipURL)return;
+   $('trialClips').children[side].querySelector('.progress').style.width=100*audition.currentTime/score.duration+'%';
+   clipFrame=requestAnimationFrame(step);
+ }
+ audition.onended=()=>{
+   if(token!==clipURL)return;
+   trial.heard[side]=true;stopClip();paintTrial();
+ };
+ audition.play().then(step).catch(()=>{if(token===clipURL){stopClip();paintTrial();$('quizStatus').textContent=tr('failed')}});
+}
+function vote(answer){
+ if(!trial||trial.answer||!trial.heard.every(Boolean))return;
+ stopClip();trial.answer=answer;
+ rounds.push({ids:trial.ids.slice(),offset:trial.offset,answer,bpm:trial.bpm,voice:trial.voice});
+ try{localStorage.setItem(historyKey,JSON.stringify(rounds))}catch{persistent=false}
+ paintTrial();
+}
+$('voteB').onclick=()=>vote(1);$('voteC').onclick=()=>vote(2);
+function paintTrial(){
+ const {ids,offset,answer,near,heard}=trial;
+ $('trialCount').textContent=tr('trialCount',rounds.length+(answer?0:1));
+ $('trialClips').replaceChildren(...ids.map((id,i)=>{
+   const b=document.createElement('button');
+   b.setAttribute('aria-pressed',String(i===listening));
+   b.innerHTML='<strong>'+'ABC'[i]+'</strong><span>'+(!i||answer?commonName(species[id]):tr('hiddenSpecies'))+'</span><small>'+(i===listening?'■ '+tr('stopClip'):heard[i]?'✓ '+tr('heard'):'▷ '+tr('play'))+'</small><i class="progress"></i>';
+   b.onclick=()=>playClip(i);return b;
+ }));
+ for(const btn of [$('voteB'),$('voteC')])btn.disabled=!!answer||!heard.every(Boolean);
+ $('quizStatus').textContent=answer?'':heard.filter(Boolean).length+' / 3 · '+tr('heard');
+ $('reveal').hidden=!answer;
+ $('reveal').replaceChildren();
+ $('exportTrials').disabled=!rounds.length;
+ const hits=rounds.filter(r=>r.answer===closer(...r.ids)).length;
+ $('trialStats').textContent=tr(persistent?'trialStats':'trialSession',hits+' / '+rounds.length);
+ if(!answer)return;
+ const counts=ids.map(id=>excerptMatches(ids[0],id,offset,32));
+ const more=counts[1]===counts[2]?tr('equalPitch'):counts[1]>counts[2]?'B':'C';
+ const output=$('reveal');
+ output.innerHTML='<div class="answers">'+[[tr('yourPick'),'ABC'[answer]],[tr('closerTree'),'ABC'[near]],[tr('closerAudio'),more]].map(([label,x])=>'<span>'+label+'<strong>'+x+'</strong></span>').join('')+'</div><p>'+tr('resultNote')+' · COX1 '+(offset+1)+'–'+(offset+32)+'</p>';
+ ids.forEach((id,i)=>{
+   const s=species[id],region={...s,from:s.from+offset,to:s.from+offset+31};
+   const row=document.createElement('div');row.className='sourceItem';
+   row.innerHTML='<b>'+'ABC'[i]+' · '+commonName(s)+'</b><span>'+(i?tr('trialMatches',counts[i]):tr('reference'))+'</span><a href="'+ncbiLink(region)+'" target="_blank" rel="noopener noreferrer">'+accession(region)+'</a>';
+   output.append(row);
+ });
+ const actions=document.createElement('div');actions.className='actionSet';
+ for(const i of [1,2]){
+   const button=document.createElement('button');button.className='btn';button.textContent=tr('replayPair','ABC'[i]);
+   button.onclick=()=>{pair=[species[ids[0]],species[ids[i]]];listenMode='alternate';setView('melody');goPhrase(offset/16,true)};
+   actions.append(button);
+ }
+ const show=document.createElement('button');show.className='btn';show.textContent=tr('seeTree');
+ show.onclick=()=>{pair=[species[ids[0]],species[ids[near]]];listenMode='alternate';setView('tree')};
+ actions.append(show);
+ const next=document.createElement('button');next.className='btn primary';next.textContent=tr('nextTrial');next.onclick=newTrial;
+ actions.append(next);output.append(actions);
+}
+$('exportTrials').onclick=()=>{
+ const rows=rounds.map(({ids,offset,answer,bpm,voice})=>[treeVersion,...ids.map(i=>species[i].id),offset+1,offset+32,bpm,voice,'ABC'[answer],'ABC'[closer(...ids)],...ids.slice(1).map(id=>excerptMatches(ids[0],id,offset,32))].join(','));
+ downloadBlob(new Blob([['tree,A,B,C,COX1_start,COX1_end,bpm,sound,choice,closer_on_tree,B_matches,C_matches',...rows].join('\n')],{type:'text/csv'}),'helix-blind-test.csv');
+};
+
 function commonName(s){return s.name[language==='zh'?1:0]}
 function ncbiLink(s){
  return 'https://www.ncbi.nlm.nih.gov/nuccore/'+s.id+'?from='+s.from+'&to='+s.to+'&report=fasta';
@@ -558,8 +1065,12 @@ function ncbiLink(s){
 function accession(s){return s.id+'  /  '+s.from+'–'+s.to+' bp'}
 function updateSpecies(side){
  shownSide=side;
+ if(listenMode==='mix'&&!blind&&diffPhrase===-1){
+   $('title').textContent=pair.map(commonName).join(' + ');$('latin').textContent='COX1';
+   $('source').removeAttribute('href');$('source').textContent='';return;
+ }
  const s=pair[side];
- if(blind&&side===1){
+ if(blind&&(side===1||listenMode==='mix')){
    $('title').textContent='B · '+translate('mystery');
    $('latin').textContent='COX1';
    $('source').removeAttribute('href');$('source').textContent='192 bp';
@@ -571,6 +1082,8 @@ function updateSpecies(side){
  paintHelix();
 }
 function describePair(){
+ if(view==='tree')drawTree();
+ phraseIndex=-1;
  document.body.classList.toggle('blind',blind);
  $('blind').textContent=translate(blind?'reveal':'blind');
  for(const side of [0,1]){
@@ -587,8 +1100,8 @@ function describePair(){
  $('identity').textContent=(100*count/192).toFixed(1)+'%';
  $('matchCount').textContent=blind?translate('concealed'):translate('same',count);
  $('versus').textContent=translate('versus',commonName(pair[0]));
- $('hint').textContent=blind?translate('listenBlind'):translate(listenMode==='alternate'?'hintAB':'hintSolo');
- for(const id of ['aOnly','alternate','bOnly'])$(id).setAttribute('aria-pressed',String(listenMode===id));
+ $('hint').textContent=view==='tree'?tr(listenMode==='alternate'?'treeAB':'treeSolo'):blind?tr('listenBlind'):diffPhrase>=0?tr('diffHint'):tr(listenMode==='mix'?'mixHint':listenMode==='alternate'?'hintAB':'hintSolo');
+ for(const id of ['aOnly','alternate','bOnly','mix'])$(id).setAttribute('aria-pressed',String(diffPhrase<0&&listenMode===id));
  const list=species.filter(s=>s!==pair[0]).map(s=>({s,count:matches(pair[0],s)})).sort((a,b)=>b.count-a.count);
  $('speciesList').replaceChildren(...list.map(({s,count})=>{
    const btn=document.createElement('button');
@@ -600,7 +1113,7 @@ function describePair(){
 }
 function setMode(isCompare){
  if(!isCompare){blind=false;document.body.classList.remove('blind')}
- comparing=isCompare;document.body.classList.toggle('comparing',isCompare);
+ comparing=isCompare;setViewClasses();document.body.classList.toggle('comparing',isCompare);
  document.body.classList.toggle('solo',!isCompare);
  $('compareMode').setAttribute('aria-pressed',String(isCompare));
  $('soloMode').setAttribute('aria-pressed',String(!isCompare));
@@ -608,17 +1121,19 @@ function setMode(isCompare){
  $('next').setAttribute('aria-label',translate(isCompare?'nextPhrase':'next'));
 }
 function clearPlayer(){
+ stopClip();diffPhrase=-1;phraseIndex=-1;
  version++;player.pause();state(false);
  if(url){player.removeAttribute('src');player.load();URL.revokeObjectURL(url);url=''}
  $('notice').textContent='';current=-1;shownSide=-1;
 }
 function loadPair(auto,at=0){
  clearPlayer();setMode(true);
- song=compareScore(pair,listenMode,Number($('speed').value));
+ song=makeComparison();
  $('total').textContent=fmt(song.duration);
  describePair();display(at);if(auto)start();
 }
 $('blind').onclick=()=>{
+ if(diffPhrase>=0)loadPair(false);
  blind=!blind;
  if(blind){
    const choices=species.filter(s=>s!==pair[0]&&s!==pair[1]);
@@ -630,21 +1145,20 @@ $('blind').onclick=()=>{
 };
 function skip(direction){
  if(!comparing){selectTrack((active+direction+samples.length)%samples.length,true);return}
- const phrase=Math.min(11,Math.floor(time/song.phrase));
- const target=(phrase+direction+12)%12*song.phrase;
- display(target);start();
+ const p=diffPhrase>=0?diffPhrase:Math.min(11,Math.floor((time+1e-7)/song.phrase));
+ goPhrase((p+direction+12)%12,true);
 }
 for(const side of [0,1])$('species'+side).onchange=e=>{
  pair[side]=species[Number(e.target.value)];
- if(listenMode!=='alternate')listenMode=side?'bOnly':'aOnly';
+ if(sides.includes(listenMode))listenMode=sides[side];
  loadPair(!player.paused);
 };
-for(const mode of ['aOnly','alternate','bOnly'])$(mode).onclick=()=>{
- const phrase=Math.min(11,Math.floor(time/song.phrase));
+for(const mode of ['aOnly','alternate','bOnly','mix'])$(mode).onclick=()=>{
+ const phrase=diffPhrase>=0?diffPhrase:Math.min(11,Math.floor((time+1e-7)/song.phrase));
  listenMode=mode;
  loadPair(true,phrase*16*(mode==='alternate'?2:1)*15/Number($('speed').value));
 };
-$('compareMode').onclick=()=>{if(!comparing)loadPair(false)};
+$('compareMode').onclick=()=>{if(!comparing)setView('tree')};
 $('soloMode').onclick=()=>{if(comparing)selectTrack(active,false)};
 $('inspect').onclick=()=>{
  $('references').replaceChildren(...pair.map((s,side)=>{
@@ -707,13 +1221,16 @@ function paintHelix(){
 function display(t){
  time=Math.max(0,Math.min(song.duration,t));
  const {notes,duration}=song;
- let idx=notes.findIndex(n=>n.at+n.len>time);if(idx<0)idx=notes.length-1;
+ let idx=notes.findIndex(n=>n.at+n.len>time+1e-7);if(idx<0)idx=notes.length-1;
  const n=notes[idx];
  if(current!==idx){
    current=idx;
    $('triplet').innerHTML=n.group.split('').map(x=>'<b style="color:'+colors[x]+';background:'+colors[x]+'19">'+x+'</b>').join('')+'<span id="note">'+(names[n.pitch]||translate('rest'))+'</span>';
    if(comparing){
+     if(blind)$('triplet').textContent='COX1';
      if(shownSide!==n.side)updateSpecies(n.side);
+     glow(n);
+     if(!blind&&n.other!==undefined)$('note').textContent=names[n.pitch]+' / '+names[n.other];
      if(!blind&&n.differs)$('triplet').insertAdjacentHTML('beforeend','<span id="difference">'+translate('different')+'</span>');
      $('position').textContent=translate('base')+' '+(n.pos+1)+' / 192';
    }else $('position').textContent=translate('bases')+' '+(idx*3+1)+'–'+(idx*3+n.group.length)+' / '+samples[active].dna.length;
@@ -782,6 +1299,7 @@ function setLanguage(lang){
  if($('notice').textContent)$('notice').textContent=translate('failed');
  if(song){
    setMode(comparing);
+   if(comparing&&view==='quiz'){paintTrial();return}
    if(comparing){describePair();shownSide=-1}else trackLabels();
    current=-1;display(time)
  }
@@ -803,10 +1321,11 @@ $('next').onclick=()=>skip(1);
 $('seek').oninput=()=>{const t=Number($('seek').value)*song.duration/1000;if(url)player.currentTime=t;display(t)};
 $('speed').oninput=()=>$('bpm').value=$('speed').value+' BPM';
 for(const opt of ['instrument','backing','speed'])$(opt).onchange=()=>{
+ if(comparing&&diffPhrase>=0){$('differencePlay').click();return}
  if(comparing)loadPair(!player.paused,time>=song.duration?0:time/song.unit*15/Number($('speed').value));
  else selectTrack(active,!player.paused,time>=song.duration?0:time/song.duration)
 };
-$('save').onclick=()=>{ensureAudio();const a=document.createElement('a');a.href=url;a.download='DNA-'+(comparing?'COX1-'+(listenMode==='alternate'?pair.map(s=>s.id).join('-'):pair[listenMode==='aOnly'?0:1].id):samples[active].key)+'-'+$('instrument').value+'-'+$('speed').value+'.wav';document.body.append(a);a.click();a.remove()};
+$('save').onclick=()=>{ensureAudio();const a=document.createElement('a');a.href=url;a.download='DNA-'+(comparing?'COX1-'+((diffPhrase>=0||listenMode==='alternate'||listenMode==='mix')?pair.map(s=>s.id).join('-')+'-'+(diffPhrase>=0?'changes-'+(diffPhrase+1):listenMode):pair[listenMode==='aOnly'?0:1].id):samples[active].key)+'-'+$('instrument').value+'-'+$('speed').value+'.wav';document.body.append(a);a.click();a.remove()};
 $('help').onclick=()=>$('rules').showModal();
 function openEditor(edit){
  $('raw').value=edit?samples[active].dna:'';$('error').textContent='';
@@ -821,8 +1340,8 @@ $('compose').onclick=()=>{
  }catch(e){$('error').textContent=e.message}
 };
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body&&!document.querySelector('dialog[open]')){e.preventDefault();$('play').click()}});
-window.addEventListener('resize',()=>{paintHelix();display(time)});
+document.addEventListener('keydown',e=>{if(!(comparing&&view==='quiz')&&e.code==='Space'&&e.target===document.body&&!document.querySelector('dialog[open]')){e.preventDefault();$('play').click()}});
+window.addEventListener('resize',()=>{if(comparing&&view==='quiz')return;paintHelix();display(time)});
 for(const code of ['en','zh'])$(code).onclick=()=>{
  setLanguage(code);
  try{localStorage.setItem('helix.language',code)}catch{}

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const raw=fs.readFileSync('dist/index.html','utf8').split('<script>')[1].split('</script>')[0];
-const {samples,parseDNA,scoreDNA,render,wavPCM,species,matches,compareScore}=new Function(raw+';return {samples,parseDNA,scoreDNA,render,wavPCM,species,matches,compareScore}')();
+const {samples,parseDNA,scoreDNA,render,wavPCM,species,matches,compareScore,newick,treeVersion,ottIds,phylogeny,commonBranch,closer,makeTrial,clipScore,changedNotes,differenceScore,excerptMatches}=new Function(raw+';return {samples,parseDNA,scoreDNA,render,wavPCM,species,matches,compareScore,newick,treeVersion,ottIds,phylogeny,commonBranch,closer,makeTrial,clipScore,changedNotes,differenceScore,excerptMatches}')();
 assert.equal(parseDNA('>a\n Ac tG \ntN'),'ACTGTN');
 for(const bad of ['','NNN','ACTU','>a\nAA\n>b\nTT','A'.repeat(769)])assert.throws(()=>parseDNA(bad));
 assert.deepEqual(samples.slice(0,4).map(s=>s.id),["NC_012920.1","NC_001601.1","NC_000932.1","NC_060925.1"]);
@@ -48,3 +48,49 @@ for(const a of species){
  assert.ok(preview.L.some(x=>x>.15));
 }
 console.log('Verified 12 species and 144 ordered playback combinations.');
+
+const treeSource=JSON.parse(fs.readFileSync('data/opentree.json','utf8'));
+assert.equal(treeVersion,treeSource.synth_id);
+assert.deepEqual(ottIds,treeSource.request.ott_ids);
+assert.equal(newick,treeSource.result.newick);
+assert.deepEqual(treeSource.result.broken,{});
+assert.deepEqual(phylogeny.ids.slice().sort((a,b)=>a-b),species.map((_,i)=>i));
+assert.equal(closer(0,1,3),null); // Two Pan species have the same common ancestor with humans.
+assert.equal(closer(0,1,2),1);
+assert.equal(closer(7,11,8),2);
+assert.equal(closer(5,6,0),1);
+assert.equal(closer(9,10,11),1);
+assert.deepEqual(changedNotes([species[0],species[1]],0),[6,14]);
+assert.equal(differenceScore([species[0],species[1]],7,94).notes.length,8);
+let resolved=0,equal=0;
+for(let i=0;i<12;i++){
+ for(let j=0;j<12;j++){
+  if(i===j)continue;
+  for(let k=0;k<12;k++){
+   if(i===k||j===k)continue;
+   const a=commonBranch(i,j),b=commonBranch(i,k),choice=closer(i,j,k);
+   if(a===b){assert.equal(choice,null);equal++}
+   else{
+    const smaller=choice===1?a:b,larger=choice===1?b:a;
+    assert.ok(smaller.ids.length<larger.ids.length&&smaller.ids.every(v=>larger.ids.includes(v)));
+    assert.equal(closer(i,k,j),3-choice);resolved++;
+   }
+  }
+ }
+ for(let offset=0;offset<192;offset+=32){
+   const score=clipScore(i,offset,94);
+   assert.equal(score.notes.map(n=>n.group).join(''),species[i].dna.slice(offset,offset+32));
+   assert.equal(score.notes[0].at,0);assert.equal(score.notes.length,32);
+   const audio=render(score,'bell',false);
+   assert.ok(audio.L.some(v=>v>.1)&&audio.R.every(Number.isFinite));
+   assert.equal(excerptMatches(i,i,offset,32),32);
+ }
+ for(let seed=0;seed<128;seed++){
+   const q=makeTrial(i,()=>seed/128);
+   assert.equal(q.ids[0],i);assert.equal(new Set(q.ids).size,3);
+   assert.ok(q.near===1||q.near===2);
+   assert.equal(q.near,closer(...q.ids));assert.equal(q.offset%32,0);
+ }
+}
+assert.equal(resolved+equal,1320);
+console.log('Ordered triples with a closer relative:',resolved,'Excluded ties:',equal);
