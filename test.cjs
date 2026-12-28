@@ -1,6 +1,6 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const raw=fs.readFileSync('dist/index.html','utf8').split('<script>')[1].split('</script>')[0];
-const {samples,parseDNA,scoreDNA,render,wavPCM,species,matches,compareScore,newick,treeVersion,ottIds,phylogeny,commonBranch,closer,makeTrial,clipScore,changedNotes,differenceScore,excerptMatches}=new Function(raw+';return {samples,parseDNA,scoreDNA,render,wavPCM,species,matches,compareScore,newick,treeVersion,ottIds,phylogeny,commonBranch,closer,makeTrial,clipScore,changedNotes,differenceScore,excerptMatches}')();
+const {samples,parseDNA,scoreDNA,noteGain,render,wavPCM,species,matches,compareScore,newick,treeVersion,ottIds,phylogeny,commonBranch,closer,makeTrial,clipScore,changedNotes,differenceScore,excerptMatches}=new Function(raw+';return {samples,parseDNA,scoreDNA,noteGain,render,wavPCM,species,matches,compareScore,newick,treeVersion,ottIds,phylogeny,commonBranch,closer,makeTrial,clipScore,changedNotes,differenceScore,excerptMatches}')();
 assert.equal(parseDNA('>a\n Ac tG \ntN'),'ACTGTN');
 for(const bad of ['','NNN','ACTU','>a\nAA\n>b\nTT','A'.repeat(769)])assert.throws(()=>parseDNA(bad));
 assert.deepEqual(samples.slice(0,4).map(s=>s.id),["NC_012920.1","NC_001601.1","NC_000932.1","NC_060925.1"]);
@@ -94,3 +94,38 @@ for(let i=0;i<12;i++){
 }
 assert.equal(resolved+equal,1320);
 console.log('Ordered triples with a closer relative:',resolved,'Excluded ties:',equal);
+
+// The 20 unmodified reference samples collectively cover the 64 complete triplets.
+const signatures=new Map(), oldSignatures=new Set();
+for(const sample of samples){
+ const song=scoreDNA(sample.dna);
+ let nextOnset=0;
+ for(const n of song.notes){
+  const [a,b,c]=Array.from(n.group,base=>'ACTG'.indexOf(base));
+  assert.equal(n.pitch,2*a+b);
+  assert.equal(n.at,nextOnset*song.unit);
+  assert.equal(n.len,[2,2,1,3][c]*song.unit);
+  assert.equal(n.vel,[.84,.59,.72,1][c]);
+  assert.equal(n.short,b>=2);
+  nextOnset+=[2,2,1,3][c];
+  oldSignatures.add([n.pitch,n.len,n.vel].join('/'));
+  signatures.set(n.group,[n.pitch,n.len,n.vel,n.short].join('/'));
+ }
+}
+assert.equal(oldSignatures.size,40);
+assert.equal(signatures.size,64);
+assert.equal(new Set(signatures.values()).size,64);
+for(const mode of ['bell','felt','harp']){
+ const [long,short]=['CAC','ATC'].map(group=>render(scoreDNA(group),mode,false).L);
+ assert.equal(long.length,short.length);
+ assert.deepEqual(long.slice(0,2200),short.slice(0,2200));
+ const energy=wave=>wave.slice(3900,5300).reduce((total,x)=>total+x*x,0);
+ assert.ok(energy(short)<.25*energy(long));
+}
+for(const a of species)for(const b of species)for(let i=0;i<12;i++){
+ const song=differenceScore([a,b],i,94);
+ for(let j=0;j<song.notes.length;j+=2){
+  assert.equal(noteGain(song,song.notes[j],j),noteGain(song,song.notes[j+1],j+1));
+ }
+}
+console.log('All 64 triplet scores are distinct. Isolated A/B notes have equal gain.');

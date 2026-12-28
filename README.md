@@ -6,7 +6,7 @@ Open `dist/index.html` in a modern browser. The standalone page generates stereo
 
 The default player contains 20 clips from 19 species. Click the track title to switch samples, or select a card below the player. Each clip uses positions 1–192 of its own NCBI record. These positions can belong to different genomic regions across species. Use **Compare species** for the matched COX1 excerpts.
 
-Each note comes from three bases. The first two select pitch and the third sets timing and emphasis. Custom input accepts one FASTA record or raw DNA up to 768 bases.
+Each note comes from three bases. The first two select pitch and the third sets timing and emphasis. With A, C, T, G mapped to 0, 1, 2, 3, the scale index is twice the first value plus the second. A middle T or G shortens the sounding note (•), while A or C lets it ring. This separates all 64 complete triplets by pitch, articulation, time interval and emphasis without changing the beat grid. The three-base grouping is musical and independent of a biological reading frame. Custom input accepts one FASTA record or raw DNA up to 768 bases.
 
 | Sample | NCBI RefSeq, bases 1–192 |
 | --- | --- |
@@ -41,7 +41,7 @@ Only branching order is shown. The renderer removes unary nodes, rotates sibling
 
 ### Melody Comparison
 
-Choose two mammals. **A then B** alternates the same 16 positions for each species before moving on. The transport buttons skip by phrase. **A only** and **B only** play one species continuously. **Together** places A and B on separate stereo sides. The shared grid marks identical pitches once, with different pitches represented by a circle and a diamond. Each bar selects one of the 12 phrases. **Hear differences** plays A and B in order only at the changed positions of that phrase, with added space between pairs. **Blind listen** picks a different B and conceals its identity, scores and difference markers until you reveal it. WAV export uses the current mode and settings after reveal.
+Choose two mammals. **A then B** alternates the same 16 positions for each species before moving on. The transport buttons skip by phrase. **A only** and **B only** play one species continuously. **Together** places A and B on separate stereo sides. The shared grid marks identical pitches once, with different pitches represented by a circle and a diamond. Each bar selects one of the 12 phrases. **Hear differences** plays A and B in order only at the changed positions of that phrase, with added space between pairs. Both notes in each isolated pair use equal gain, independent of playback order. **Blind listen** picks a different B and conceals its identity, scores and difference markers until you reveal it. WAV export uses the current mode and settings after reveal.
 
 Every A, C, T or G plays D4, E4, A4 or B4 respectively. Timing, accents and gain use the same rules for all species. No accompaniment is added in this mode. The percentage is the number of matching pitches at corresponding positions divided by 192. This is also the fraction of matching bases by construction. Perceived resemblance can differ. A short mitochondrial segment alone cannot establish evolutionary relationships.
 

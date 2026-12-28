@@ -448,6 +448,7 @@ html[lang=en] .card small{font-size:12px}
 <p data-copy="pitch"><b>Pitch</b>　Assign A, C, T and G the values 0, 1, 2 and 3. Double the first value and add the second to pick a note from the D major pentatonic scale below, counting from zero.</p>
 <p style="font:14px/1.8 var(--mono)">D3　E3　F♯3　A3　B3<br>D4　E4　F♯4　A4　B4</p>
 <p data-copy="rhythm"><b>Rhythm</b>　The third base sets the duration and emphasis. T is a sixteenth note. C and A are eighth notes, with A louder. G is an accented dotted eighth note.</p>
+<p data-copy="articulation"></p>
 <p data-copy="chords"><b>Backing</b>　The first base of each eight-group phrase selects the bass and chord. Turn backing off to hear just the melody.</p>
 <p data-copy="compareHelp"></p><p data-copy="treeMethod"></p><p data-copy="quizHelp"></p><p class="small" data-copy="sourceInfo">The Sequence player samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.</p></dialog>
 <script>
@@ -570,6 +571,8 @@ const copy={
   groups:["Starting at the first base, each group of three makes one note. This grouping is a musical choice and does not imply a biological reading frame.","从第一个字母起，每三个碱基奏一个音。这里的分组只用来作曲，与生物学上的阅读框无关。"],
   pitch:["<b>Pitch</b>　Assign A, C, T and G the values 0, 1, 2 and 3. Double the first value and add the second to pick a note from the D major pentatonic scale below, counting from zero.","<b>音高</b>　把 A、C、T、G 依次记作 0、1、2、3。用前两位算出序号（第一位 × 2 ＋ 第二位），从 0 开始在 D 大调五声音阶里取音。"],
   rhythm:["<b>Rhythm</b>　The third base sets the duration and emphasis. T is a sixteenth note. C and A are eighth notes, with A louder. G is an accented dotted eighth note.","<b>节奏</b>　第三位决定时值和力度。T 是十六分音符，C 和 A 是八分音符，A 更响，G 是重读的附点八分音符。"],
+  shortNote:["Short note","短奏"],
+  articulation:["<b>Articulation</b>　A middle T or G gives a short, detached note (•). A middle A or C lets the note ring. For example, CAC and ATC both play F♯3, but ATC dies away sooner. The next note starts at the same time either way.","<b>奏法</b>　中间是 T 或 G 时短奏（•），是 A 或 C 时让声音自然延续。例如 CAC 和 ATC 都奏 F♯3，ATC 收音更早，下一音的起点保持不变。"],
   chords:["<b>Backing</b>　The first base of each eight-group phrase selects the bass and chord. Turn backing off to hear just the melody.","<b>伴奏</b>　每八组为一句，由句首碱基选择低音和和弦。试试关闭伴奏，单听序列本身的起伏。"],
   sourceInfo:["The Sequence player samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.","序列播放器的示例均取自 NCBI 参考序列的第 1–192 位，包括人类 1 号染色体末端（T2T-CHM13v2.0）。点击曲名下的编号可查看原始片段。含 N 的组让主旋律休止，最后一组缺位仅在作曲时按 A 计算。"],
   multi:["Enter one FASTA record at a time.","一次只能播放一条 FASTA 记录。"],
@@ -678,7 +681,7 @@ function differenceScore(pair,phrase,bpm){
      notes.push({...n,at:(6*j+2*side)*unit,len:2*unit,vel:.86});
    }
  });
- return {notes,unit,comparison:true,duration:notes.length*3*unit+.5};
+ return {notes,unit,comparison:true,differenceOnly:true,duration:notes.length*3*unit+.5};
 }
 function matches(a,b){
  return Array.from(a.dna).reduce((count,base,i)=>count+Number(base===b.dna[i]),0);
@@ -740,11 +743,18 @@ function scoreDNA(dna,bpm=94){
    const group=dna.slice(j,j+3), [a,b,c]=group.padEnd(3,'A').split('').map(x=>alphabet.indexOf(x));
    const pitch=group.includes('N')?-1:2*a+b;
    const span=[2,2,1,3][c]||2;
-   notes.push({group,pitch,at:ticks*unit,len:span*unit,vel:[.84,.59,.72,1][c]||0});
+   // In 2*a+b the two possible b values for a shared pitch differ by 2.
+   // Retain that distinction in articulation, without moving the next onset.
+   const short=pitch>=0 && b>=2;
+   notes.push({group,pitch,short,at:ticks*unit,len:span*unit,vel:[.84,.59,.72,1][c]||0});
    ticks+=span;
  }
  if(notes.every(n=>n.pitch<0))throw Error(translate('restOnly'));
  return {notes,unit,duration:ticks*unit+2.4};
+}
+function noteGain(song,n,i){
+ // Isolated A/B pairs must not inherit the strong/weak beats of their new order.
+ return song.differenceOnly?n.vel:n.vel*(i%8===0?1.13:i%2?.89:1);
 }
 // Additive voices. Cache a stereo-independent waveform for each pitch and articulation.
 function render(song,mode='bell',backing=true,rate=24000){
@@ -757,11 +767,12 @@ function render(song,mode='bell',backing=true,rate=24000){
   bass:[.032,.67,[[1,1,1],[2,.37,.82],[3,.12,.6]]],
   echo:[.019,.23,[[1,1,1],[2,.22,.57],[3,.09,.37]]]
  };
- function add(midi,start,amp,pan,voice,gate){
-   const key=[midi,voice,gate].join('/');let wave=cache.get(key);
+ function add(midi,start,amp,pan,voice,gate,short=false){
+   const key=[midi,voice,gate,short].join('/');let wave=cache.get(key);
    if(!wave){
      const [attack,tau,partials]=voices[voice], hz=440*2**((midi-69)/12);
-     const count=Math.ceil(rate*(gate+Math.min(1.9,tau*3.9)));
+     const release=short?Math.min(.045,gate*.5):tau*.54;
+     const count=Math.ceil(rate*(gate+(short?release*7:Math.min(1.9,tau*3.9))));
      wave=new Float32Array(count);
      for(const [ratio,gain,decay] of partials){
        const delta=2*Math.PI*hz*ratio/rate, k=2*Math.cos(delta), damp=Math.exp(-1/(tau*rate*decay));
@@ -772,7 +783,7 @@ function render(song,mode='bell',backing=true,rate=24000){
      }
      for(let i=0;i<count;i++){
        const t=i/rate;
-       wave[i]*=(1-Math.exp(-t/attack))*Math.exp(-Math.max(0,t-gate)/(tau*.54))*Math.min(1,(count-i)/500);
+       wave[i]*=(1-Math.exp(-t/attack))*Math.exp(-Math.max(0,t-gate)/release)*Math.min(1,(count-i)/500);
      }
      cache.set(key,wave);
    }
@@ -783,11 +794,11 @@ function render(song,mode='bell',backing=true,rate=24000){
  for(let i=0;i<notes.length;i++){
    const n=notes[i];if(n.pitch<0)continue;
    const pitch=scale[n.pitch],pan=(n.pitch-4.5)*.052;
-   const amp=n.vel*(i%8===0?1.13:i%2?.89:1);
+   const amp=noteGain(song,n,i);
    if(n.other!==undefined){
      add(pitch,n.at,amp*.67,-.86,mode,n.len*.91);
      add(scale[n.other],n.at,amp*.67,.86,mode,n.len*.91);
-   }else add(pitch,n.at,amp,pan,mode,n.len*.91);
+   }else add(pitch,n.at,amp,pan,mode,n.len*(n.short ? .36 : .91),n.short);
    if(!backing)continue;
    if(i%8===0 || notes[i-1].pitch<0){
      const chord=[[38,50,57,64],[35,47,54,62],[31,47,54,57],[33,45,52,59]][alphabet.indexOf(n.group[0])];
@@ -1226,6 +1237,11 @@ function display(t){
  if(current!==idx){
    current=idx;
    $('triplet').innerHTML=n.group.split('').map(x=>'<b style="color:'+colors[x]+';background:'+colors[x]+'19">'+x+'</b>').join('')+'<span id="note">'+(names[n.pitch]||translate('rest'))+'</span>';
+   if(n.short){
+     const dot=document.createElement('span');
+     dot.textContent='•';dot.title=translate('shortNote');dot.setAttribute('aria-label',dot.title);
+     dot.style.color='var(--mint)';$('note').append(dot);
+   }
    if(comparing){
      if(blind)$('triplet').textContent='COX1';
      if(shownSide!==n.side)updateSpecies(n.side);
