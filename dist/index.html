@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>碱基回响 · DNA Music</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#91f5de;--line:#ffffff21;--dim:#a8b1c4;--mono:'SFMono-Regular',Consolas,monospace,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;color:#f5f7fa;background:radial-gradient(ellipse at 53% 6%,#16203365,transparent 72%),#080b12;font-family:system-ui,'PingFang SC','Microsoft Yahei',sans-serif;font-size:16px;min-height:100vh}
+button,textarea,select,input{font:inherit;color:inherit}button,select,input[type=range]{cursor:pointer}
+button{border:0;background:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .16s,color .16s,border-color .16s;padding:0}
+button:hover{background:#ffffff10;color:white}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+svg{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main,header{width:min(1090px,92%);margin:auto}
+header,.row,.brand,.actions,.controls,.transport,.legend,label,.settings{display:flex;align-items:center}
+header,.row,.controls{justify-content:space-between}
+header{height:92px}.brand{font-size:21px;font-weight:650;letter-spacing:2px;gap:11px}.brand svg{width:36px;height:38px;color:var(--mint);stroke-width:2.1}
+.brand small{color:var(--dim);font:12px var(--mono);letter-spacing:2px;margin-left:4px;border-left:1px solid #444b5a;padding:2px 0 2px 16px}
+.actions{gap:14px}.btn{font-size:14px;height:40px;padding:0 15px;border:1px solid var(--line);background:#ffffff05}
+.btn:hover{background:#ffffff14}.btn svg{width:17px}.plain{color:#c3c9d5;border-color:transparent;background:none}
+.primary,.play{background:var(--mint);color:#09221e;font-weight:650;border:none}.primary:hover,.play:hover{background:#c2fff2;color:#09221e}
+.stage{background:linear-gradient(120deg,#111d2a,#121522 52%,#18162b);border:1px solid #ffffff24;border-radius:24px;overflow:hidden;box-shadow:0 24px 65px #0003}
+.art{position:relative;height:clamp(260px,32vh,354px);isolation:isolate;background:radial-gradient(ellipse at 20% 90%,#146d7844,transparent 46%),radial-gradient(ellipse at 75% 55%,#52348c45,transparent 56%)}
+#helix{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.title{position:absolute;top:28px;left:34px;text-shadow:0 2px 20px #101623}
+.kicker{font:12px var(--mono);letter-spacing:2px;color:var(--mint);margin-bottom:9px}
+h1{font-size:clamp(28px,3vw,37px);line-height:1.3;margin:0;font-weight:620;letter-spacing:1px}
+#source{display:inline-block;color:#c1cbdb;font:13px var(--mono);margin-top:11px;text-decoration:none}
+#source[href]:hover{text-decoration:underline}
+.legend{position:absolute;top:34px;right:34px;gap:18px;font:14px var(--mono)}.legend span{display:flex;align-items:center;gap:7px}.legend span:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--dot);box-shadow:0 0 10px var(--dot)}
+.player{padding:0 34px;background:linear-gradient(#0f1421a1,#10141f 50%);position:relative}
+.readout{height:54px;gap:12px;font:14px var(--mono);color:var(--dim)}
+#triplet{display:flex;gap:4px;align-items:center;color:#fff;font:600 17px var(--mono)}
+#triplet b{border-radius:5px;padding:4px 6px;font-weight:500}
+#note{font-size:15px;color:#e7eaf1;min-width:40px;margin-left:7px}
+#position{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;letter-spacing:.5px}
+.timeline{position:relative;height:64px;cursor:pointer}
+#roll,#seek{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#seek{opacity:0}.timeline:focus-within{outline:1px solid #fff4;border-radius:4px}
+.controls{height:92px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px}
+.controls>.btn{justify-self:end}
+.time{color:var(--dim);font:14px var(--mono);white-space:nowrap}.time span{color:white}.time i{font-style:normal;margin:0 9px;color:#667084}
+.transport{gap:16px}.transport button{width:42px;height:42px;border-radius:50%}.transport .play{width:56px;height:56px;box-shadow:0 0 24px #55e5cf20}.transport svg{width:22px;height:22px;stroke-width:1.6;fill:currentColor}
+.play svg{width:26px;height:26px}.settings{border-top:1px solid var(--line);gap:22px;min-height:68px;font-size:14px;color:var(--dim);justify-content:space-between}
+label{gap:12px}select{appearance:none;padding:6px 25px 6px 10px;background:transparent;color:white;border:none;outline-offset:0}option{background:#161b26}
+.picker{position:relative;display:inline-flex;align-items:center}.picker svg{pointer-events:none;position:absolute;right:3px;width:15px}
+input{accent-color:var(--mint)}#speed{width:clamp(90px,13vw,180px);height:4px}output{font:14px var(--mono);color:#f6f8fa;min-width:60px}
+.toggle{cursor:pointer}.toggle input{appearance:none;width:35px;height:20px;border-radius:12px;margin:0;background:#434957;padding:3px;cursor:pointer}.toggle input:checked{background:var(--mint)}.toggle input:before{content:'';display:block;background:#161b27;width:14px;height:14px;border-radius:50%;transition:transform .2s}.toggle input:checked:before{transform:translateX(15px)}
+h2{font-size:19px;font-weight:600;margin:0}.lib{margin:29px 0 16px}.lib .btn{height:30px;padding:0 4px}
+.library{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{position:relative;text-align:left;padding:19px 16px;border-radius:16px;justify-content:flex-start;gap:14px;border:1px solid var(--line);background:#11151f;min-height:94px}
+.card svg{width:52px;height:52px;stroke-width:1.35;color:var(--ink);filter:drop-shadow(0 0 12px color-mix(in srgb,var(--ink) 30%,transparent))}
+.card strong{font-weight:560;display:block;letter-spacing:.5px}.card small{font-size:13px;color:var(--dim);display:block;margin-top:5px}
+.card[aria-pressed=true],.card:hover{border-color:color-mix(in srgb,var(--ink) 60%,transparent);background:color-mix(in srgb,var(--ink) 8%,#101420)}
+.card[aria-pressed=true]:after{content:'';position:absolute;right:16px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+footer{padding:25px 0 30px;display:flex;justify-content:center;align-items:center;gap:7px;color:#909bae;font-size:13px}footer svg{width:15px}
+dialog{width:min(510px,93vw);border:1px solid #ffffff26;background:#151b28;border-radius:20px;padding:26px;color:#edf1f8;box-shadow:0 15px 100px #0008}
+dialog::backdrop{background:#03060cca;backdrop-filter:blur(6px)}dialog p{font-size:15px;color:#c2ccdb;line-height:1.8;margin:15px 0}
+.close{width:32px;height:32px;font-size:24px;color:var(--dim)}textarea{width:100%;padding:14px;resize:vertical;height:170px;line-height:1.7;display:block;font:16px/1.65 var(--mono);border:1px solid #ffffff30;border-radius:10px;background:#0d1220;word-break:break-all}
+#error,#notice{color:#ffc296;font-size:14px}#error{min-height:34px;padding:6px 0}#notice:empty{display:none}#notice{padding:12px}
+dialog b{color:var(--mint)}dialog .small{font-size:13px}#clear{padding:0}
+@media(max-width:900px){.library{grid-template-columns:repeat(2,1fr)}.brand small{display:none}.card{padding:12px 18px;min-height:80px}.card svg{width:45px;height:45px}}
+@media(max-width:650px){
+header{height:73px}.brand{font-size:18px;gap:5px;letter-spacing:1px}.brand svg{width:28px}
+.actions{gap:5px}.btn{height:36px;padding:0 10px;gap:5px}.actions .plain{padding:0 7px}.actions .plain span{display:none}.actions .plain svg{width:21px}
+.stage{border-radius:18px}.art{height:238px}.title{top:21px;left:18px}.legend{top:auto;bottom:10px;right:18px;font-size:12px;gap:12px}.legend span:before{width:6px;height:6px}.kicker{font-size:11px}.player{padding:0 17px}
+.controls{height:76px;gap:3px}.transport{gap:1px}.transport button{height:34px;width:34px}.transport svg{width:18px}.transport .play{width:46px;height:46px}.play svg{width:21px}
+.time{font-size:12px}.time i{margin:0 3px}.controls>.btn{font-size:12px;padding:0 8px}.controls>.btn span{display:none}
+.settings{flex-wrap:wrap;gap:8px 12px;padding:10px 0 16px}.speed{width:100%;order:3}#speed{flex:1}label{gap:7px}.lib{margin:20px 1px 12px}.library{gap:9px}
+.card{gap:8px;padding:12px 9px;min-height:75px;border-radius:13px}.card svg{width:36px;height:36px}.card strong{font-size:15px}.card small{font-size:12px}.card[aria-pressed=true]:after{top:10px;right:9px;width:5px;height:5px}
+.readout{height:46px}#position{font-size:12px}#triplet{font-size:15px}#source{font-size:12px}.timeline{height:53px}footer{font-size:12px}
+}
+@media(max-width:370px){.card svg{width:28px}.time i,#total{display:none}.card{gap:5px}.player{padding:0 12px}.settings{font-size:13px}.controls>.btn{font-size:0;gap:0}.controls>.btn svg{width:18px}}
+</style></head><body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="start" viewBox="0 0 24 24"><path d="M6 4.6Q6 3 7.5 3.8L20 11.1Q21.5 12 20 12.9L7.5 20.2Q6 21 6 19.4Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></symbol>
+</svg>
+<header><div class="brand"><svg viewBox="0 0 36 36"><path d="M3 9c11 0 19 18 30 18M3 27C14 27 22 9 33 9M5 14v8m5-6v4m16-4v4m5-6v8M14 4v6m4-8v11m4-9v6M14 26v6m4-9v11m4-8v6"/></svg>碱基回响<small>DNA MUSIC</small></div>
+<div class="actions"><button class="btn plain" id="help" aria-label="映射规则"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><span>映射规则</span></button>
+<button class="btn primary" id="input"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>输入 DNA</button></div></header>
+<main>
+<section class="stage" aria-label="DNA 音乐播放器">
+<div class="art"><canvas id="helix" aria-hidden="true"></canvas>
+<div class="title"><div class="kicker" id="latin"></div><h1 id="title"></h1><a id="source" rel="noopener noreferrer" target="_blank"></a></div>
+<div class="legend"><span style="--dot:#75f4d9">A</span><span style="--dot:#88bbff">C</span><span style="--dot:#ffbb7a">G</span><span style="--dot:#d1a1ff">T</span></div>
+</div>
+<div class="player">
+<div class="row readout"><div id="triplet"></div><span id="position"></span></div>
+<div class="timeline"><canvas id="roll"></canvas><input id="seek" type="range" min="0" max="1000" value="0" aria-label="播放进度"></div>
+<div class="controls"><div class="time"><span id="elapsed">0:00</span><i>/</i><span style="color:inherit" id="total"></span></div>
+<div class="transport"><button id="prev" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></svg></button><button class="play" id="play" aria-label="播放"><svg viewBox="0 0 24 24"><use id="playIcon" href="#start"/></svg></button><button id="next" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z"/></svg></button></div>
+<button id="save" class="btn" aria-label="下载 WAV"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>下载</span> WAV</button></div>
+<div class="settings">
+<label>音色<span class="picker"><select id="instrument"><option value="bell">水晶钟</option><option value="felt">柔音琴</option><option value="harp">拨弦</option></select><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span></label>
+<label class="speed">速度<input type="range" min="60" max="150" value="94" id="speed"><output id="bpm">94 BPM</output></label>
+<label class="toggle">伴奏<input type="checkbox" role="switch" id="backing" checked></label>
+</div><div id="notice" role="alert"></div>
+</div></section>
+<div class="row lib"><h2>示例序列</h2><button class="btn plain" id="edit"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z"/></svg>查看与编辑序列</button></div>
+<div class="library" id="cards"></div>
+<footer><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>在本机合成音乐，输入的序列不会上传</footer>
+</main>
+<dialog id="editor" aria-labelledby="dialogtitle"><div class="row"><h2 id="dialogtitle">输入 DNA 序列</h2><button class="close" aria-label="关闭">×</button></div>
+<p>粘贴一段 DNA 或单条 FASTA 记录。支持 A、C、G、T 和 N，最多 768 个碱基，自动忽略空白和大小写。</p>
+<textarea id="raw" translate="no" aria-label="DNA 序列" placeholder="例如 TTAGGGTTAGGGTTAGGG" spellcheck="false" autocorrect="off" autocomplete="off"></textarea>
+<div id="error" role="alert"></div><div class="row"><button id="clear" class="btn plain">清空</button><button id="compose" class="btn primary">生成并播放</button></div></dialog>
+<dialog id="rules" aria-labelledby="ruletitle"><div class="row"><h2 id="ruletitle">DNA 怎么变成旋律？</h2><button class="close" aria-label="关闭">×</button></div>
+<p>从第一个字母起，每三个碱基奏一个音。这里的分组只用来作曲，与生物学上的阅读框无关。</p>
+<p><b>音高</b>　把 A、C、T、G 依次记作 0、1、2、3。用前两位算出序号（第一位 × 2 ＋ 第二位），从 0 开始在 D 大调五声音阶里取音。</p>
+<p style="font:14px/1.8 var(--mono)">D3　E3　F♯3　A3　B3<br>D4　E4　F♯4　A4　B4</p>
+<p><b>节奏</b>　第三位决定时值和力度。T 是十六分音符，C 和 A 是八分音符，A 更响，G 是重读的附点八分音符。比如端粒重复里的 TTA 和 GGG 会交替奏出 E4 和 B4。</p>
+<p><b>伴奏</b>　每八组为一句，由句首碱基选择低音和和弦。试试关闭伴奏，单听序列本身的起伏。</p>
+<p class="small">包含 N 的组让主旋律休止，末尾缺位按 A 计算。前三段录入自 NCBI 参考序列的第 1–192 位，端粒示例将常见重复单元连续排列 32 次。点击曲名下的编号可查看来源。音乐是人为设计的映射，不代表生物自身的声音。</p></dialog>
+<script>
+const samples=[
+ {name:'人类',type:'线粒体',id:'NC_012920.1',key:'human',dna:'GATCACAGGTCTATCACCCTATTAACCACTCACGGGAGCTCTCCATGCATTTGGTATTTTCGTCTGGGGGGTATGCACGCGATAGCATTGCGAGACGCTGGAGCCGGAGCACCCTATGTCGCAGTATCTGTCTTTGATTCCTGCCTCATCCTATTATTTATCGCACCTACGTTCAATATTACAGGCGAACAT'},
+ {name:'蓝鲸',type:'线粒体',id:'NC_001601.1',key:'whale',dna:'GTTAATTACTAATCAGCCCATGATCATAACATAACTGAGGTTTCATACATTTGGTATTTTTTTATTTTTTTTGGGGGGCTTGCACGGACTCCCCTATGACCCTAAAGGGTCTCGTCGCAGTCAGATAAATTGTAGCTGGGCCTGGATGTATTTGTTATTTGACTAGCACAACCAACATGTGCAATTAAATTA'},
+ {name:'拟南芥',type:'叶绿体',id:'NC_000932.1',key:'plant',dna:'ATGGGCGAACGACGGGAATTGAACCCGCGATGGTGAATTCACAATCCACTGCCTTAATCCACTTGGCTACATCCGCCCCTACGCTACTATCTATTCTTTTTTGTATTGTCTAAAAAAAAAAAAAAATACAAATTTCAATAAAAAATAAAAAAAGGTAGCAAATTCCACCTTATTTTTTTTCTAATAAAAAAT'},
+ {name:'人类端粒',type:'重复示例',id:'TTAGGG × 32',key:'repeat',dna:'TTAGGG'.repeat(32)}
+];
+const alphabet='ACTG', scale=[50,52,54,57,59,62,64,66,69,71], names=['D3','E3','F♯3','A3','B3','D4','E4','F♯4','A4','B4'];
+function parseDNA(raw){
+ const lines=raw.trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ if(lines[0]?.startsWith('>')) lines.shift();
+ if(lines.some(s=>s.startsWith('>'))) throw Error('一次只能播放一条 FASTA 记录。');
+ const dna=lines.join('').toUpperCase().replace(/\s/g,'');
+ if(!dna)throw Error('请先输入一段 DNA。');
+ const pos=dna.search(/[^ACGTN]/);
+ if(pos>=0)throw Error('第 '+(pos+1)+' 位无法识别，请使用 A、C、G、T 或 N。');
+ if(dna.length>768)throw Error('共 '+dna.length+' 个碱基。请截取最多 768 个碱基试听。');
+ if(!/[ACGT]/.test(dna))throw Error('N 表示休止，请至少输入一个已知碱基。');
+ return dna;
+}
+function scoreDNA(dna,bpm=94){
+ const unit=15/bpm,notes=[];
+ let ticks=0;
+ for(let j=0;j<dna.length;j+=3){
+   const group=dna.slice(j,j+3), [a,b,c]=group.padEnd(3,'A').split('').map(x=>alphabet.indexOf(x));
+   const pitch=group.includes('N')?-1:2*a+b;
+   const span=[2,2,1,3][c]||2;
+   notes.push({group,pitch,at:ticks*unit,len:span*unit,vel:[.84,.59,.72,1][c]||0});
+   ticks+=span;
+ }
+ if(notes.every(n=>n.pitch<0))throw Error('每组都含 N，没有可播放的音符。');
+ return {notes,unit,duration:ticks*unit+2.4};
+}
+// Additive voices. Cache a stereo-independent waveform for each pitch and articulation.
+function render(song,mode='bell',backing=true,rate=24000){
+ const size=Math.ceil(rate*song.duration), L=new Float32Array(size), R=new Float32Array(size), cache=new Map();
+ const voices={
+  bell:[.007,.45,[[1,1,1],[2.002,.32,.54],[3.003,.105,.3],[4.014,.08,.23],[5.41,.059,.16],[1.003,.19,1.12]]],
+  felt:[.012,.36,[[1,1,1],[2,.48,.7],[3.002,.17,.44],[4,.1,.25],[.997,.34,1]]],
+  harp:[.003,.245,[[1,1,1],[2,.64,.56],[3,.35,.54],[4,.23,.33],[5,.16,.36],[6,.07,.22]]],
+  pad:[.26,1.1,[[1,1,1],[1.004,.55,1],[.995,.35,.95],[2,.26,.74],[3,.12,.6]]],
+  bass:[.032,.67,[[1,1,1],[2,.37,.82],[3,.12,.6]]],
+  echo:[.019,.23,[[1,1,1],[2,.22,.57],[3,.09,.37]]]
+ };
+ function add(midi,start,amp,pan,voice,gate){
+   const key=[midi,voice,gate].join('/');let wave=cache.get(key);
+   if(!wave){
+     const [attack,tau,partials]=voices[voice], hz=440*2**((midi-69)/12);
+     const count=Math.ceil(rate*(gate+Math.min(1.9,tau*3.9)));
+     wave=new Float32Array(count);
+     for(const [ratio,gain,decay] of partials){
+       const delta=2*Math.PI*hz*ratio/rate, k=2*Math.cos(delta), damp=Math.exp(-1/(tau*rate*decay));
+       let prev=-Math.sin(delta),cur=0,level=gain;
+       for(let i=0;i<count;i++){
+         wave[i]+=cur*level; const next=k*cur-prev;prev=cur;cur=next;level*=damp;
+       }
+     }
+     for(let i=0;i<count;i++){
+       const t=i/rate;
+       wave[i]*=(1-Math.exp(-t/attack))*Math.exp(-Math.max(0,t-gate)/(tau*.54))*Math.min(1,(count-i)/500);
+     }
+     cache.set(key,wave);
+   }
+   const offset=Math.round(start*rate),left=amp*Math.sqrt((1-pan)/2),right=amp*Math.sqrt((1+pan)/2);
+   for(let i=0,max=Math.min(wave.length,size-offset);i<max;i++){L[offset+i]+=wave[i]*left;R[offset+i]+=wave[i]*right}
+ }
+ const {notes,unit}=song;
+ for(let i=0;i<notes.length;i++){
+   const n=notes[i];if(n.pitch<0)continue;
+   const pitch=scale[n.pitch],pan=(n.pitch-4.5)*.052;
+   add(pitch,n.at,n.vel*(i%8===0?1.13:i%2?.89:1),pan,mode,n.len*.91);
+   if(!backing)continue;
+   if(i%8===0 || notes[i-1].pitch<0){
+     const chord=[[38,50,57,64],[35,47,54,62],[31,47,54,57],[33,45,52,59]][alphabet.indexOf(n.group[0])];
+     const block=notes.slice(i,i+8-i%8),span=block.reduce((v,s)=>v+s.len,0);
+     add(chord[0],n.at,.49,0,'bass',span*.7);
+     chord.slice(1).forEach((p,j)=>add(p,n.at+j*.035,.165,[-.58,.55,-.22][j],'pad',span*.84));
+     for(let j=0;j<block.length;j+=2){
+       const s=block[j]; if(s.pitch<0)continue;
+       add(chord[1+((j/2+1)%3)]+12,s.at+unit*.55,.145,j%4?.62:-.63,'echo',unit*1.65);
+     }
+   }
+ }
+ const d1=Math.round(rate*unit*1.5),d2=Math.round(rate*unit*2.5);
+ let peak=0;
+ for(let i=0;i<size;i++){
+   if(i>d1){L[i]+=.154*R[i-d1];R[i]+=.112*L[i-d1]}
+   if(i>d2){R[i]+=.11*L[i-d2];L[i]+=.065*R[i-d2]}
+   peak=Math.max(peak,Math.abs(L[i]),Math.abs(R[i]));
+ }
+ const gain=1.26/(peak||1);
+ for(let i=0;i<size;i++){
+   const fade=Math.min(1,(size-i)/(.52*rate));
+   L[i]=Math.tanh(L[i]*gain)*fade;R[i]=Math.tanh(R[i]*gain)*fade;
+ }
+ return {L,R,rate};
+}
+function wavPCM({L,R,rate}){
+ const bytes=new Uint8Array(44+L.length*4),v=new DataView(bytes.buffer);
+ const str=(i,s)=>{for(const c of s)bytes[i++]=c.charCodeAt(0)};
+ const u32=(i,x)=>v.setUint32(i,x,true),u16=(i,x)=>v.setUint16(i,x,true);
+ str(0,'RIFF');u32(4,bytes.length-8);str(8,'WAVEfmt ');u32(16,16);u16(20,1);u16(22,2);u32(24,rate);u32(28,rate*4);u16(32,4);u16(34,16);str(36,'data');u32(40,bytes.length-44);
+ for(let i=0;i<L.length;i++){u16(44+i*4,Math.round(L[i]*32767));u16(46+i*4,Math.round(R[i]*32767))}
+ return bytes;
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const colors={A:'#75f4d9',C:'#88bbff',G:'#ffbb7a',T:'#d1a1ff',N:'#b3bbcb'};
+const icons=[
+'M6 20C9 2 35 0 42 17M5 28C8 24 7 18 14 13C23 6 36 11 38 21S37 38 36 40M10 35C15 30 9 20 19 16S33 18 33 25 32 36 30 43M15 39C22 30 13 20 23 20S28 38 24 44M20 42Q26 33 24 25M42 22Q44 27 41 34',
+'M3 27Q13 15 24 22C34 28 36 20 35 16Q30 15 29 9Q36 9 39 13Q42 9 47 9Q47 16 41 17C41 31 30 38 16 36Q6 35 3 27ZM5 29Q10 31 17 28M14 25h.5M21 29Q25 34 33 31M13 18Q12 13 8 14M16 17Q16 10 21 11',
+'M23 44C24 31 24 19 34 13M26 26C16 18 26 7 42 5Q43 24 26 26ZM23 35Q8 37 5 19Q22 17 23 35ZM23 35 12 25M24 40Q30 34 40 33Q35 42 24 40Z',
+'M8 5C8 22 40 26 40 43M40 5C40 22 8 26 8 43M14 5Q14 13 23 19M34 5Q34 13 25 19M14 43Q14 35 23 29M34 43Q34 35 25 29M7 6l9 1M32 7l9-1M7 42l9-1M32 41l9 1'
+];
+const latin=['Homo sapiens','Balaenoptera musculus','Arabidopsis thaliana','Telomere repeat','Custom DNA'];
+const player=new Audio();
+let active=0,song,url='',time=0,current=-1,raf=0,version=0;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s)%60).padStart(2,'0');
+const cards=samples.map((s,i)=>{
+ const b=document.createElement('button');b.className='card';b.style.setProperty('--ink',['#75f4d9','#88bbff','#bcdf83','#f4b97e'][i]);
+ b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="'+icons[i]+'"/></svg><div><strong>'+s.name+'</strong><small>'+s.type+' · 192 bp</small></div>';
+ b.onclick=()=>selectTrack(i,true);$('cards').append(b);return b;
+});
+function fit(canvas){
+ const d=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+ const ctx=canvas.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);return {ctx,w,h};
+}
+function paintHelix(){
+ const {ctx:c,w,h}=fit($('helix')),seq=samples[active].dna,mobile=w<640;
+ let seed=217+active;
+ function random(){seed=seed*16807%2147483647;return seed/2147483647}
+ const period=mobile?315:Math.max(434,w*.52),amp=mobile?42:h*.245;
+ function pt(x,side,th=0){
+   const a=(x-w*.52)/period*6.283+th+active*.21,z=side*Math.cos(a);
+   const y=h*(mobile?.69:.66)-(x/w-.42)*h*(mobile?.12:.24)+Math.sin(x/w*5.4)*8;
+   return [x+z*(mobile?8:15),y+side*amp*Math.sin(a),z];
+ }
+ function dot(x,y,r,opacity,color){c.globalAlpha=opacity;c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ c.globalCompositeOperation='lighter';
+ for(let i=0;i<w*.95;i++){
+   let x=random()*w,y=random()*h;dot(x,y,.25+random()**3*1.25,.08+random()*.29,'#93b5e4');
+ }
+ const grad=c.createLinearGradient(0,0,w,0);
+ grad.addColorStop(0,'#4de7d3');grad.addColorStop(.42,'#72bfff');grad.addColorStop(.73,'#b690ff');grad.addColorStop(1,'#e4b0d9');
+ const count=Math.floor(w/(mobile?8.5:10));
+ for(let i=-3;i<count+4;i++){
+   const x=i*w/count,p=pt(x,1),q=pt(x,-1),base=seq[Math.floor(Math.max(0,i)*seq.length/count)%seq.length],color=colors[base];
+   const g=c.createLinearGradient(p[0],p[1],q[0],q[1]);g.addColorStop(0,color);g.addColorStop(.5,color+'44');g.addColorStop(1,color);
+   c.strokeStyle=g;c.globalAlpha=.52;c.lineWidth=1.7;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();
+   for(const [xx,yy,z] of [p,q]){
+     const r=2.9+z*1.15;dot(xx,yy,r*2.4,.065,color);dot(xx,yy,r,.61+z*.22,color);dot(xx-.7,yy-.75,r*.43,.65,'#eeeeff')
+   }
+ }
+ for(const side of [1,-1]){
+   for(let line=0;line<15;line++){
+     c.beginPath();c.strokeStyle=grad;c.globalAlpha=line===0?.46:.045+random()*.055;c.lineWidth=line===0?1.8:.8;
+     for(let x=-25;x<w+26;x+=3){
+       const [xx,yy]=pt(x,side,line*.012);c.lineTo(xx,yy+(line-6)*.86+Math.sin(x*.012+line*.47)*5)
+     }c.stroke();
+   }
+   for(let i=0;i<w*2.5;i++){
+     const [xx,yy,z]=pt(random()*(w+40)-20,side);
+     const spread=(random()-.5)*Math.pow(random(),2)*84;
+     dot(xx,yy+spread,.32+random()**3*1.1,(.17+random()*.45)*(1+z*.29),grad);
+   }
+ }
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';
+}
+function display(t){
+ time=Math.max(0,Math.min(song.duration,t));
+ const {notes,duration}=song;
+ let idx=notes.findIndex(n=>n.at+n.len>time);if(idx<0)idx=notes.length-1;
+ const n=notes[idx];
+ if(current!==idx){
+   current=idx;
+   $('triplet').innerHTML=n.group.split('').map(x=>'<b style="color:'+colors[x]+';background:'+colors[x]+'19">'+x+'</b>').join('')+'<span id="note">'+(names[n.pitch]||'休止')+'</span>';
+   $('position').textContent='碱基 '+(idx*3+1)+'–'+(idx*3+n.group.length)+' / '+samples[active].dna.length;
+ }
+ $('elapsed').textContent=fmt(time);$('seek').value=time/duration*1000;
+ $('seek').setAttribute('aria-valuetext',fmt(time)+' / '+fmt(duration));
+ const {ctx:c,w,h}=fit($('roll')),x=time/duration*w;
+ c.fillStyle='#ffffff10';for(let i=0;i<5;i++)c.fillRect(0,i*(h-2)/4,w,1);
+ for(let i=0;i<notes.length;i++){
+   const v=notes[i];if(v.pitch<0)continue;
+   const left=v.at/duration*w,width=Math.max(1,v.len/duration*w-1.8),y=3+(9-v.pitch)*(h-7)/9;
+   c.fillStyle=colors[v.group[0]];c.globalAlpha=i===idx?1:i<idx?.36:.8;
+   c.beginPath();c.roundRect(left,y-2,width,4,2);c.fill();
+ }
+ c.globalAlpha=1;c.fillStyle='#f3fffc';c.shadowBlur=8;c.shadowColor='#97ffdc';c.fillRect(Math.min(x,w-1),0,1.5,h);c.shadowBlur=0;
+}
+function state(playing){
+ $('playIcon').setAttribute('href',playing?'#pause':'#start');$('play').setAttribute('aria-label',playing?'暂停':'播放');
+ cancelAnimationFrame(raf);
+ function progress(){display(player.currentTime);if(!player.paused)raf=requestAnimationFrame(progress)}
+ if(playing)raf=requestAnimationFrame(progress);
+}
+function ensureAudio(){
+ if(url)return;
+ const bytes=wavPCM(render(song,$('instrument').value,$('backing').checked));
+ url=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));player.src=url;
+}
+async function start(){
+ const id=version;
+ try{
+   $('notice').textContent='';ensureAudio();
+   if(time>=song.duration-.01)display(0);
+   player.currentTime=time;
+   await player.play();if(id===version&&!player.paused)state(true);
+ }catch(e){if(id===version&&e.name!=='AbortError')$('notice').textContent='无法自动播放，请再点一次播放，或下载 WAV 试听。'}
+}
+function selectTrack(i,auto,ratio=0){
+ version++;player.pause();state(false);
+ if(url){player.removeAttribute('src');player.load();URL.revokeObjectURL(url);url=''}
+ active=i;current=-1;const s=samples[i];
+ song=scoreDNA(s.dna,Number($('speed').value));
+ $('title').textContent=i<3?s.name+' · '+s.type:s.name;
+ $('latin').textContent=latin[i].toUpperCase();
+ const src=$('source');src.textContent=s.id+(i<3?'  /  1–192 bp':i===4?'  /  '+s.dna.length+' bp':'');
+ if(i<3)src.href='https://www.ncbi.nlm.nih.gov/nuccore/'+s.id;
+ else if(i===3)src.href='https://pubmed.ncbi.nlm.nih.gov/3413114/';
+ else src.removeAttribute('href');
+ cards.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+ $('total').textContent=fmt(song.duration);$('notice').textContent='';
+ paintHelix();display(song.duration*ratio);if(auto)start();
+}
+$('play').onclick=()=>{if(player.paused)start();else{player.pause();state(false);display(player.currentTime)}};
+player.onended=()=>{state(false);display(song.duration)};
+$('prev').onclick=()=>selectTrack((active+samples.length-1)%samples.length,true);
+$('next').onclick=()=>selectTrack((active+1)%samples.length,true);
+$('seek').oninput=()=>{const t=Number($('seek').value)*song.duration/1000;if(url)player.currentTime=t;display(t)};
+$('speed').oninput=()=>$('bpm').value=$('speed').value+' BPM';
+for(const opt of ['instrument','backing','speed'])$(opt).onchange=()=>selectTrack(active,!player.paused,time>=song.duration?0:time/song.duration);
+$('save').onclick=()=>{ensureAudio();const a=document.createElement('a');a.href=url;a.download='DNA-'+samples[active].key+'-'+$('instrument').value+'-'+$('speed').value+'.wav';document.body.append(a);a.click();a.remove()};
+$('help').onclick=()=>$('rules').showModal();
+function openEditor(edit){
+ $('raw').value=edit?samples[active].dna:'';$('error').textContent='';
+ $('editor').showModal();$('raw').focus();
+}
+$('edit').onclick=()=>openEditor(true);$('input').onclick=()=>openEditor(false);
+$('clear').onclick=()=>{$('raw').value='';$('error').textContent='';$('raw').focus()};
+$('compose').onclick=()=>{
+ try{
+   const dna=parseDNA($('raw').value);scoreDNA(dna);
+   samples[4]={name:'我的序列',id:'本地输入',key:'custom',dna};$('editor').close();selectTrack(4,true);
+ }catch(e){$('error').textContent=e.message}
+};
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body&&!document.querySelector('dialog[open]')){e.preventDefault();$('play').click()}});
+window.addEventListener('resize',()=>{paintHelix();display(time)});
+selectTrack(0,false);
+
+</script>
+</body></html>
