@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>碱基回响 · DNA Music</title>
+<title>Helix Echo · DNA Music</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--mint:#91f5de;--line:#ffffff21;--dim:#a8b1c4;--mono:'SFMono-Regular',Consolas,monospace,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -71,65 +71,177 @@ header{height:73px}.brand{font-size:18px;gap:5px;letter-spacing:1px}.brand svg{w
 .readout{height:46px}#position{font-size:12px}#triplet{font-size:15px}#source{font-size:12px}.timeline{height:53px}footer{font-size:12px}
 }
 @media(max-width:370px){.card svg{width:28px}.time i,#total{display:none}.card{gap:5px}.player{padding:0 12px}.settings{font-size:13px}.controls>.btn{font-size:0;gap:0}.controls>.btn svg{width:18px}}
+
+.languages{display:flex;gap:2px;padding:3px;border-radius:10px;border:1px solid var(--line);background:#0e1420}
+.languages button{font-size:13px;min-width:42px;height:30px;border-radius:7px;color:var(--dim);white-space:nowrap}
+.languages button[aria-pressed=true]{color:var(--mint);background:#87e5d51b}
+:lang(en).brand{letter-spacing:.3px}
+html[lang=en] h1{letter-spacing:-.6px}
+html[lang=en] .card strong{letter-spacing:0}
+html[lang=en] .card small{font-size:12px}
+@media(min-width:901px) and (max-width:1090px){
+ .card{padding:14px 10px;gap:8px}.card svg{width:39px;height:39px}.card[aria-pressed=true]:after{top:10px;right:10px}
+}
+@media(max-width:650px){
+ .brand{font-size:16px;white-space:nowrap}.languages button{min-width:34px;height:27px;font-size:12px}
+ .actions .plain{padding:0 4px}#input{font-size:13px;padding:0 8px}
+ .actions #input span{display:inline}
+ html[lang=en] h1{font-size:clamp(20px,6vw,28px)}
+ html[lang=en] .lib h2{font-size:16px}
+ html[lang=en] .card{align-items:flex-start;min-height:85px;padding:16px 10px 12px}
+ html[lang=en] .card strong{font-size:14px}
+ html[lang=en] .card small{line-height:1.4}
+ html[lang=en] .card svg{width:30px;height:30px}
+ html[lang=en] .card[aria-pressed=true]:after{top:8px;right:8px}
+ html[lang=en] .lib button{font-size:13px}
+ footer{text-align:center;line-height:1.5}
+}
+@media(max-width:425px){
+ html[lang=en] .card{display:block;padding:14px 9px;min-height:73px}
+ html[lang=en] .card svg{display:none}
+ html[lang=en] .card small{font-size:12px}
+ html[lang=en] .card strong{font-size:14px}
+}
+@media(max-width:385px){
+ .brand svg{display:none}.actions{gap:4px}.brand{font-size:15px}#input svg{display:none}
+ .lib button svg{display:none}.settings{gap:8px 6px}
+ .settings label{gap:4px}.settings select{padding-left:0}
+ html[lang=en] .lib h2{font-size:15px}
+}
+@media(max-width:455px){
+ .bp{display:none}
+ html[lang=en] .card{display:flex;min-height:75px;padding:12px 8px;align-items:center}
+ html[lang=en] .card svg{display:block;width:29px;height:29px}
+ html[lang=en] .card strong{font-size:13px}
+}
+@media(max-width:390px){
+ html[lang=en] .card svg{display:none}
+ html[lang=en] .card{padding:12px;min-height:72px}
+}
+@media(max-width:360px){
+ .brand{font-size:14px}.languages button{min-width:28px}
+ #input{font-size:12px;white-space:nowrap;padding-inline:6px}
+ .actions .plain{padding:0 2px}
+ html[lang=en] .card{padding:9px 7px}
+ html[lang=en] .card strong{font-size:12px}
+ html[lang=en] .lib h2{font-size:14px}
+ html[lang=en] .lib button{font-size:12px}
+}
 </style></head><body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="start" viewBox="0 0 24 24"><path d="M6 4.6Q6 3 7.5 3.8L20 11.1Q21.5 12 20 12.9L7.5 20.2Q6 21 6 19.4Z"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></symbol>
 </svg>
-<header><div class="brand"><svg viewBox="0 0 36 36"><path d="M3 9c11 0 19 18 30 18M3 27C14 27 22 9 33 9M5 14v8m5-6v4m16-4v4m5-6v8M14 4v6m4-8v11m4-9v6M14 26v6m4-9v11m4-8v6"/></svg>碱基回响<small>DNA MUSIC</small></div>
-<div class="actions"><button class="btn plain" id="help" aria-label="映射规则"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><span>映射规则</span></button>
-<button class="btn primary" id="input"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>输入 DNA</button></div></header>
+<header><div class="brand"><svg viewBox="0 0 36 36"><path d="M3 9c11 0 19 18 30 18M3 27C14 27 22 9 33 9M5 14v8m5-6v4m16-4v4m5-6v8M14 4v6m4-8v11m4-9v6M14 26v6m4-9v11m4-8v6"/></svg><span data-text="brand">Helix Echo</span><small>DNA MUSIC</small></div>
+<div class="actions"><div class="languages" role="group" data-label="language" aria-label="Language"><button lang="en" id="en" aria-pressed="true">EN</button><button lang="zh-CN" id="zh" aria-pressed="false">中文</button></div><button class="btn plain" id="help" data-label="help" aria-label="How it works"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg><span data-text="help">How it works</span></button>
+<button class="btn primary" id="input"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-text="input">Enter DNA</span></button></div></header>
 <main>
-<section class="stage" aria-label="DNA 音乐播放器">
+<section class="stage" data-label="stage" aria-label="DNA music player">
 <div class="art"><canvas id="helix" aria-hidden="true"></canvas>
 <div class="title"><div class="kicker" id="latin"></div><h1 id="title"></h1><a id="source" rel="noopener noreferrer" target="_blank"></a></div>
 <div class="legend"><span style="--dot:#75f4d9">A</span><span style="--dot:#88bbff">C</span><span style="--dot:#ffbb7a">G</span><span style="--dot:#d1a1ff">T</span></div>
 </div>
 <div class="player">
 <div class="row readout"><div id="triplet"></div><span id="position"></span></div>
-<div class="timeline"><canvas id="roll"></canvas><input id="seek" type="range" min="0" max="1000" value="0" aria-label="播放进度"></div>
+<div class="timeline"><canvas id="roll"></canvas><input id="seek" type="range" min="0" max="1000" value="0" data-label="seek" aria-label="Playback position"></div>
 <div class="controls"><div class="time"><span id="elapsed">0:00</span><i>/</i><span style="color:inherit" id="total"></span></div>
-<div class="transport"><button id="prev" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></svg></button><button class="play" id="play" aria-label="播放"><svg viewBox="0 0 24 24"><use id="playIcon" href="#start"/></svg></button><button id="next" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z"/></svg></button></div>
-<button id="save" class="btn" aria-label="下载 WAV"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>下载</span> WAV</button></div>
+<div class="transport"><button id="prev" data-label="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></svg></button><button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24"><use id="playIcon" href="#start"/></svg></button><button id="next" data-label="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z"/></svg></button></div>
+<button id="save" class="btn" data-label="download" aria-label="Download WAV"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-text="save">Download</span> WAV</button></div>
 <div class="settings">
-<label>音色<span class="picker"><select id="instrument"><option value="bell">水晶钟</option><option value="felt">柔音琴</option><option value="harp">拨弦</option></select><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span></label>
-<label class="speed">速度<input type="range" min="60" max="150" value="94" id="speed"><output id="bpm">94 BPM</output></label>
-<label class="toggle">伴奏<input type="checkbox" role="switch" id="backing" checked></label>
+<label><span data-text="tone">Sound</span><span class="picker"><select id="instrument"><option value="bell" data-text="bell">Crystal bells</option><option value="felt" data-text="felt">Felt piano</option><option value="harp" data-text="harp">Plucked strings</option></select><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span></label>
+<label class="speed"><span data-text="tempo">Tempo</span><input type="range" min="60" max="150" value="94" id="speed"><output id="bpm">94 BPM</output></label>
+<label class="toggle"><span data-text="backing">Backing</span><input type="checkbox" role="switch" id="backing" checked></label>
 </div><div id="notice" role="alert"></div>
 </div></section>
-<div class="row lib"><h2>示例序列</h2><button class="btn plain" id="edit"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z"/></svg>查看与编辑序列</button></div>
+<div class="row lib"><h2><span data-text="examples">Reference samples</span></h2><button class="btn plain" id="edit"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z"/></svg><span data-text="edit">View & edit DNA</span></button></div>
 <div class="library" id="cards"></div>
-<footer><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>在本机合成音乐，输入的序列不会上传</footer>
+<footer><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span data-text="privacy">Audio is generated on this device. Your DNA stays here.</span></footer>
 </main>
-<dialog id="editor" aria-labelledby="dialogtitle"><div class="row"><h2 id="dialogtitle">输入 DNA 序列</h2><button class="close" aria-label="关闭">×</button></div>
-<p>粘贴一段 DNA 或单条 FASTA 记录。支持 A、C、G、T 和 N，最多 768 个碱基，自动忽略空白和大小写。</p>
-<textarea id="raw" translate="no" aria-label="DNA 序列" placeholder="例如 TTAGGGTTAGGGTTAGGG" spellcheck="false" autocorrect="off" autocomplete="off"></textarea>
-<div id="error" role="alert"></div><div class="row"><button id="clear" class="btn plain">清空</button><button id="compose" class="btn primary">生成并播放</button></div></dialog>
-<dialog id="rules" aria-labelledby="ruletitle"><div class="row"><h2 id="ruletitle">DNA 怎么变成旋律？</h2><button class="close" aria-label="关闭">×</button></div>
-<p>从第一个字母起，每三个碱基奏一个音。这里的分组只用来作曲，与生物学上的阅读框无关。</p>
-<p><b>音高</b>　把 A、C、T、G 依次记作 0、1、2、3。用前两位算出序号（第一位 × 2 ＋ 第二位），从 0 开始在 D 大调五声音阶里取音。</p>
+<dialog id="editor" aria-labelledby="dialogtitle"><div class="row"><h2 id="dialogtitle"><span data-text="entry">Enter a DNA sequence</span></h2><button class="close" data-label="close" aria-label="Close">×</button></div>
+<p data-copy="guide">Paste DNA or a single FASTA record, up to 768 bases. Use A, C, G, T or N. Spaces and capitalization are ignored.</p>
+<textarea id="raw" translate="no" data-label="dna" aria-label="DNA sequence" placeholder="GATCACAGGTCTATCACC…" spellcheck="false" autocorrect="off" autocomplete="off"></textarea>
+<div id="error" role="alert"></div><div class="row"><button id="clear" class="btn plain"><span data-text="clear">Clear</span></button><button id="compose" class="btn primary"><span data-text="compose">Generate & play</span></button></div></dialog>
+<dialog id="rules" aria-labelledby="ruletitle"><div class="row"><h2 id="ruletitle"><span data-text="rules">How does DNA become music?</span></h2><button class="close" data-label="close" aria-label="Close">×</button></div>
+<p data-copy="groups">Starting at the first base, each group of three makes one note. This grouping is a musical choice and does not imply a biological reading frame.</p>
+<p data-copy="pitch"><b>Pitch</b>　Assign A, C, T and G the values 0, 1, 2 and 3. Double the first value and add the second to pick a note from the D major pentatonic scale below, counting from zero.</p>
 <p style="font:14px/1.8 var(--mono)">D3　E3　F♯3　A3　B3<br>D4　E4　F♯4　A4　B4</p>
-<p><b>节奏</b>　第三位决定时值和力度。T 是十六分音符，C 和 A 是八分音符，A 更响，G 是重读的附点八分音符。比如端粒重复里的 TTA 和 GGG 会交替奏出 E4 和 B4。</p>
-<p><b>伴奏</b>　每八组为一句，由句首碱基选择低音和和弦。试试关闭伴奏，单听序列本身的起伏。</p>
-<p class="small">包含 N 的组让主旋律休止，末尾缺位按 A 计算。前三段录入自 NCBI 参考序列的第 1–192 位，端粒示例将常见重复单元连续排列 32 次。点击曲名下的编号可查看来源。音乐是人为设计的映射，不代表生物自身的声音。</p></dialog>
+<p data-copy="rhythm"><b>Rhythm</b>　The third base sets the duration and emphasis. T is a sixteenth note. C and A are eighth notes, with A louder. G is an accented dotted eighth note.</p>
+<p data-copy="chords"><b>Backing</b>　The first base of each eight-group phrase selects the bass and chord. Turn backing off to hear just the melody.</p>
+<p class="small" data-copy="sourceInfo">All four samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.</p></dialog>
 <script>
+const copy={
+  brand:["Helix Echo","碱基回响"],
+  language:["Language","语言"],
+  help:["How it works","映射规则"],
+  stage:["DNA music player","DNA 音乐播放器"],
+  seek:["Playback position","播放进度"],
+  prev:["Previous track","上一首"],
+  next:["Next track","下一首"],
+  play:["Play","播放"],
+  pause:["Pause","暂停"],
+  download:["Download WAV","下载 WAV"],
+  close:["Close","关闭"],
+  dna:["DNA sequence","DNA 序列"],
+  input:["Enter DNA","输入 DNA"],
+  tone:["Sound","音色"],
+  tempo:["Tempo","速度"],
+  backing:["Backing","伴奏"],
+  examples:["Reference samples","示例序列"],
+  edit:["View & edit DNA","查看与编辑序列"],
+  privacy:["Audio is generated on this device. Your DNA stays here.","在本机合成音乐，输入的序列不会上传"],
+  entry:["Enter a DNA sequence","输入 DNA 序列"],
+  clear:["Clear","清空"],
+  compose:["Generate & play","生成并播放"],
+  rules:["How does DNA become music?","DNA 怎么变成旋律？"],
+  save:["Download","下载"],
+  bell:["Crystal bells","水晶钟"],
+  felt:["Felt piano","柔音琴"],
+  harp:["Plucked strings","拨弦"],
+  guide:["Paste DNA or a single FASTA record, up to 768 bases. Use A, C, G, T or N. Spaces and capitalization are ignored.","粘贴一段 DNA 或单条 FASTA 记录。支持 A、C、G、T 和 N，最多 768 个碱基，自动忽略空白和大小写。"],
+  groups:["Starting at the first base, each group of three makes one note. This grouping is a musical choice and does not imply a biological reading frame.","从第一个字母起，每三个碱基奏一个音。这里的分组只用来作曲，与生物学上的阅读框无关。"],
+  pitch:["<b>Pitch</b>　Assign A, C, T and G the values 0, 1, 2 and 3. Double the first value and add the second to pick a note from the D major pentatonic scale below, counting from zero.","<b>音高</b>　把 A、C、T、G 依次记作 0、1、2、3。用前两位算出序号（第一位 × 2 ＋ 第二位），从 0 开始在 D 大调五声音阶里取音。"],
+  rhythm:["<b>Rhythm</b>　The third base sets the duration and emphasis. T is a sixteenth note. C and A are eighth notes, with A louder. G is an accented dotted eighth note.","<b>节奏</b>　第三位决定时值和力度。T 是十六分音符，C 和 A 是八分音符，A 更响，G 是重读的附点八分音符。"],
+  chords:["<b>Backing</b>　The first base of each eight-group phrase selects the bass and chord. Turn backing off to hear just the melody.","<b>伴奏</b>　每八组为一句，由句首碱基选择低音和和弦。试试关闭伴奏，单听序列本身的起伏。"],
+  sourceInfo:["All four samples use bases 1–192 from NCBI reference records, including the end of human chromosome 1 (T2T-CHM13v2.0). Select an accession under the track title to see the source. A group containing N rests. Missing positions in a final partial group count as A for scoring only.","四段示例均取自 NCBI 参考序列的第 1–192 位，包括人类 1 号染色体末端（T2T-CHM13v2.0）。点击曲名下的编号可查看原始片段。含 N 的组让主旋律休止，最后一组缺位仅在作曲时按 A 计算。"],
+  multi:["Enter one FASTA record at a time.","一次只能播放一条 FASTA 记录。"],
+  empty:["Enter a DNA sequence first.","请先输入一段 DNA。"],
+  invalid:["Unrecognized character at position {n}. Use A, C, G, T or N.","第 {n} 位无法识别，请使用 A、C、G、T 或 N。"],
+  length:["This sequence has {n} bases. Select up to 768 bases to play.","共 {n} 个碱基。请截取最多 768 个碱基试听。"],
+  known:["N marks a rest. Include at least one known base.","N 表示休止，请至少输入一个已知碱基。"],
+  restOnly:["Every group contains N. There are no notes to play.","每组都含 N，没有可播放的音符。"],
+  failed:["Playback could not start. Press Play again or download the WAV file.","无法自动播放，请再点一次播放，或下载 WAV 试听。"],
+  human:["Human","人类"],
+  whale:["Blue whale","蓝鲸"],
+  plant:["Thale cress","拟南芥"],
+  telomere:["Human telomere","人类端粒"],
+  mito:["Mitochondria","线粒体"],
+  chloro:["Chloroplast","叶绿体"],
+  chromosome:["Chromosome 1","1 号染色体"],
+  custom:["My sequence","我的序列"],
+  local:["Local input","本地输入"],
+  customDNA:["Custom DNA","自定义 DNA"],
+  bases:["Bases","碱基"],
+  rest:["Rest","休止"]
+};
+let language='en';
+function translate(key,n){return copy[key][language==='zh'?1:0].replace('{n}',String(n))}
 const samples=[
- {name:'人类',type:'线粒体',id:'NC_012920.1',key:'human',dna:'GATCACAGGTCTATCACCCTATTAACCACTCACGGGAGCTCTCCATGCATTTGGTATTTTCGTCTGGGGGGTATGCACGCGATAGCATTGCGAGACGCTGGAGCCGGAGCACCCTATGTCGCAGTATCTGTCTTTGATTCCTGCCTCATCCTATTATTTATCGCACCTACGTTCAATATTACAGGCGAACAT'},
- {name:'蓝鲸',type:'线粒体',id:'NC_001601.1',key:'whale',dna:'GTTAATTACTAATCAGCCCATGATCATAACATAACTGAGGTTTCATACATTTGGTATTTTTTTATTTTTTTTGGGGGGCTTGCACGGACTCCCCTATGACCCTAAAGGGTCTCGTCGCAGTCAGATAAATTGTAGCTGGGCCTGGATGTATTTGTTATTTGACTAGCACAACCAACATGTGCAATTAAATTA'},
- {name:'拟南芥',type:'叶绿体',id:'NC_000932.1',key:'plant',dna:'ATGGGCGAACGACGGGAATTGAACCCGCGATGGTGAATTCACAATCCACTGCCTTAATCCACTTGGCTACATCCGCCCCTACGCTACTATCTATTCTTTTTTGTATTGTCTAAAAAAAAAAAAAAATACAAATTTCAATAAAAAATAAAAAAAGGTAGCAAATTCCACCTTATTTTTTTTCTAATAAAAAAT'},
- {name:'人类端粒',type:'重复示例',id:'TTAGGG × 32',key:'repeat',dna:'TTAGGG'.repeat(32)}
+ {type:'mito',id:'NC_012920.1',key:'human',dna:'GATCACAGGTCTATCACCCTATTAACCACTCACGGGAGCTCTCCATGCATTTGGTATTTTCGTCTGGGGGGTATGCACGCGATAGCATTGCGAGACGCTGGAGCCGGAGCACCCTATGTCGCAGTATCTGTCTTTGATTCCTGCCTCATCCTATTATTTATCGCACCTACGTTCAATATTACAGGCGAACAT'},
+ {type:'mito',id:'NC_001601.1',key:'whale',dna:'GTTAATTACTAATCAGCCCATGATCATAACATAACTGAGGTTTCATACATTTGGTATTTTTTTATTTTTTTTGGGGGGCTTGCACGGACTCCCCTATGACCCTAAAGGGTCTCGTCGCAGTCAGATAAATTGTAGCTGGGCCTGGATGTATTTGTTATTTGACTAGCACAACCAACATGTGCAATTAAATTA'},
+ {type:'chloro',id:'NC_000932.1',key:'plant',dna:'ATGGGCGAACGACGGGAATTGAACCCGCGATGGTGAATTCACAATCCACTGCCTTAATCCACTTGGCTACATCCGCCCCTACGCTACTATCTATTCTTTTTTGTATTGTCTAAAAAAAAAAAAAAATACAAATTTCAATAAAAAATAAAAAAAGGTAGCAAATTCCACCTTATTTTTTTTCTAATAAAAAAT'},
+ {type:'chromosome',id:'NC_060925.1',key:'telomere',dna:'CACCCTAAACCCTAACCCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCCTAAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCTAACCCCTAACCCTAACCCTA'}
 ];
 const alphabet='ACTG', scale=[50,52,54,57,59,62,64,66,69,71], names=['D3','E3','F♯3','A3','B3','D4','E4','F♯4','A4','B4'];
 function parseDNA(raw){
  const lines=raw.trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
  if(lines[0]?.startsWith('>')) lines.shift();
- if(lines.some(s=>s.startsWith('>'))) throw Error('一次只能播放一条 FASTA 记录。');
+ if(lines.some(s=>s.startsWith('>'))) throw Error(translate('multi'));
  const dna=lines.join('').toUpperCase().replace(/\s/g,'');
- if(!dna)throw Error('请先输入一段 DNA。');
+ if(!dna)throw Error(translate('empty'));
  const pos=dna.search(/[^ACGTN]/);
- if(pos>=0)throw Error('第 '+(pos+1)+' 位无法识别，请使用 A、C、G、T 或 N。');
- if(dna.length>768)throw Error('共 '+dna.length+' 个碱基。请截取最多 768 个碱基试听。');
- if(!/[ACGT]/.test(dna))throw Error('N 表示休止，请至少输入一个已知碱基。');
+ if(pos>=0)throw Error(translate('invalid',pos+1));
+ if(dna.length>768)throw Error(translate('length',dna.length));
+ if(!/[ACGT]/.test(dna))throw Error(translate('known'));
  return dna;
 }
 function scoreDNA(dna,bpm=94){
@@ -142,7 +254,7 @@ function scoreDNA(dna,bpm=94){
    notes.push({group,pitch,at:ticks*unit,len:span*unit,vel:[.84,.59,.72,1][c]||0});
    ticks+=span;
  }
- if(notes.every(n=>n.pitch<0))throw Error('每组都含 N，没有可播放的音符。');
+ if(notes.every(n=>n.pitch<0))throw Error(translate('restOnly'));
  return {notes,unit,duration:ticks*unit+2.4};
 }
 // Additive voices. Cache a stereo-independent waveform for each pitch and articulation.
@@ -227,13 +339,13 @@ const icons=[
 'M23 44C24 31 24 19 34 13M26 26C16 18 26 7 42 5Q43 24 26 26ZM23 35Q8 37 5 19Q22 17 23 35ZM23 35 12 25M24 40Q30 34 40 33Q35 42 24 40Z',
 'M8 5C8 22 40 26 40 43M40 5C40 22 8 26 8 43M14 5Q14 13 23 19M34 5Q34 13 25 19M14 43Q14 35 23 29M34 43Q34 35 25 29M7 6l9 1M32 7l9-1M7 42l9-1M32 41l9 1'
 ];
-const latin=['Homo sapiens','Balaenoptera musculus','Arabidopsis thaliana','Telomere repeat','Custom DNA'];
+const latin=['Homo sapiens','Balaenoptera musculus','Arabidopsis thaliana','Homo sapiens · chr 1p'];
 const player=new Audio();
 let active=0,song,url='',time=0,current=-1,raf=0,version=0;
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s)%60).padStart(2,'0');
 const cards=samples.map((s,i)=>{
  const b=document.createElement('button');b.className='card';b.style.setProperty('--ink',['#75f4d9','#88bbff','#bcdf83','#f4b97e'][i]);
- b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="'+icons[i]+'"/></svg><div><strong>'+s.name+'</strong><small>'+s.type+' · 192 bp</small></div>';
+ b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="'+icons[i]+'"/></svg><div><strong></strong><small></small></div>';
  b.onclick=()=>selectTrack(i,true);$('cards').append(b);return b;
 });
 function fit(canvas){
@@ -243,6 +355,7 @@ function fit(canvas){
 }
 function paintHelix(){
  const {ctx:c,w,h}=fit($('helix')),seq=samples[active].dna,mobile=w<640;
+ if(w<10||!h)return;
  let seed=217+active;
  function random(){seed=seed*16807%2147483647;return seed/2147483647}
  const period=mobile?315:Math.max(434,w*.52),amp=mobile?42:h*.245;
@@ -289,8 +402,8 @@ function display(t){
  const n=notes[idx];
  if(current!==idx){
    current=idx;
-   $('triplet').innerHTML=n.group.split('').map(x=>'<b style="color:'+colors[x]+';background:'+colors[x]+'19">'+x+'</b>').join('')+'<span id="note">'+(names[n.pitch]||'休止')+'</span>';
-   $('position').textContent='碱基 '+(idx*3+1)+'–'+(idx*3+n.group.length)+' / '+samples[active].dna.length;
+   $('triplet').innerHTML=n.group.split('').map(x=>'<b style="color:'+colors[x]+';background:'+colors[x]+'19">'+x+'</b>').join('')+'<span id="note">'+(names[n.pitch]||translate('rest'))+'</span>';
+   $('position').textContent=translate('bases')+' '+(idx*3+1)+'–'+(idx*3+n.group.length)+' / '+samples[active].dna.length;
  }
  $('elapsed').textContent=fmt(time);$('seek').value=time/duration*1000;
  $('seek').setAttribute('aria-valuetext',fmt(time)+' / '+fmt(duration));
@@ -305,7 +418,7 @@ function display(t){
  c.globalAlpha=1;c.fillStyle='#f3fffc';c.shadowBlur=8;c.shadowColor='#97ffdc';c.fillRect(Math.min(x,w-1),0,1.5,h);c.shadowBlur=0;
 }
 function state(playing){
- $('playIcon').setAttribute('href',playing?'#pause':'#start');$('play').setAttribute('aria-label',playing?'暂停':'播放');
+ $('playIcon').setAttribute('href',playing?'#pause':'#start');$('play').setAttribute('aria-label',translate(playing?'pause':'play'));
  cancelAnimationFrame(raf);
  function progress(){display(player.currentTime);if(!player.paused)raf=requestAnimationFrame(progress)}
  if(playing)raf=requestAnimationFrame(progress);
@@ -322,19 +435,42 @@ async function start(){
    if(time>=song.duration-.01)display(0);
    player.currentTime=time;
    await player.play();if(id===version&&!player.paused)state(true);
- }catch(e){if(id===version&&e.name!=='AbortError')$('notice').textContent='无法自动播放，请再点一次播放，或下载 WAV 试听。'}
+ }catch(e){if(id===version&&e.name!=='AbortError')$('notice').textContent=translate('failed')}
+}
+function trackLabels(){
+ const s=samples[active],src=$('source');
+ $('title').textContent=translate(s.key)+(active<3?' · '+translate(s.type):'');
+ $('latin').textContent=(latin[active]||translate('customDNA')).toUpperCase();
+ if(s.id){
+   src.textContent=s.id+'  /  1–'+s.dna.length+' bp';
+   src.href='https://www.ncbi.nlm.nih.gov/nuccore/'+s.id+'?from=1&to='+s.dna.length+'&report=fasta';
+ }else{
+   src.textContent=translate('local')+'  /  '+s.dna.length+' bp';
+   src.removeAttribute('href');
+ }
+}
+function setLanguage(lang){
+ language=lang==='zh'?'zh':'en';
+ document.documentElement.lang=language==='zh'?'zh-CN':'en';
+ document.title=translate('brand')+' · DNA Music';
+ for(const code of ['en','zh'])$(code).setAttribute('aria-pressed',String(code===language));
+ document.querySelectorAll('[data-text]').forEach(el=>el.textContent=translate(el.dataset.text));
+ document.querySelectorAll('[data-label]').forEach(el=>el.setAttribute('aria-label',translate(el.dataset.label)));
+ document.querySelectorAll('[data-copy]').forEach(el=>el.innerHTML=translate(el.dataset.copy));
+ cards.forEach((b,i)=>{
+   b.querySelector('strong').textContent=translate(samples[i].key);
+   b.querySelector('small').innerHTML=translate(samples[i].type)+'<span class="bp"> · '+samples[i].dna.length+' bp</span>';
+ });
+ $('play').setAttribute('aria-label',translate(player.paused?'play':'pause'));
+ if($('notice').textContent)$('notice').textContent=translate('failed');
+ if(song){trackLabels();current=-1;display(time)}
 }
 function selectTrack(i,auto,ratio=0){
  version++;player.pause();state(false);
  if(url){player.removeAttribute('src');player.load();URL.revokeObjectURL(url);url=''}
  active=i;current=-1;const s=samples[i];
  song=scoreDNA(s.dna,Number($('speed').value));
- $('title').textContent=i<3?s.name+' · '+s.type:s.name;
- $('latin').textContent=latin[i].toUpperCase();
- const src=$('source');src.textContent=s.id+(i<3?'  /  1–192 bp':i===4?'  /  '+s.dna.length+' bp':'');
- if(i<3)src.href='https://www.ncbi.nlm.nih.gov/nuccore/'+s.id;
- else if(i===3)src.href='https://pubmed.ncbi.nlm.nih.gov/3413114/';
- else src.removeAttribute('href');
+ trackLabels();
  cards.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
  $('total').textContent=fmt(song.duration);$('notice').textContent='';
  paintHelix();display(song.duration*ratio);if(auto)start();
@@ -357,12 +493,19 @@ $('clear').onclick=()=>{$('raw').value='';$('error').textContent='';$('raw').foc
 $('compose').onclick=()=>{
  try{
    const dna=parseDNA($('raw').value);scoreDNA(dna);
-   samples[4]={name:'我的序列',id:'本地输入',key:'custom',dna};$('editor').close();selectTrack(4,true);
+   samples[4]={key:'custom',dna};$('editor').close();selectTrack(4,true);
  }catch(e){$('error').textContent=e.message}
 };
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body&&!document.querySelector('dialog[open]')){e.preventDefault();$('play').click()}});
 window.addEventListener('resize',()=>{paintHelix();display(time)});
+for(const code of ['en','zh'])$(code).onclick=()=>{
+ setLanguage(code);
+ try{localStorage.setItem('helix.language',code)}catch{}
+};
+let preferred='en';
+try{preferred=localStorage.getItem('helix.language')||'en'}catch{}
+setLanguage(preferred);
 selectTrack(0,false);
 
 </script>
